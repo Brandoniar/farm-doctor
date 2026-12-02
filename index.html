@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1e293b"/>
+<title>Farm Doctor Zimbabwe · Chiremba Wezvirimwa · Udokotela Wezilimo</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{
+  /* CasaOS palette */
+  --bg:#0f172a; --bg-2:#111c33;
+  --surface:#1e293b; --surface-2:#243352;
+  --line:#2c3e5c;
+  --ink:#e2e8f0; --mut:#94a3b8;
+  --accent:#6366f1; --accent-2:#22d3ee;
+  --accent-grad:linear-gradient(135deg,#6366f1,#22d3ee);
+  --ok:#34d399; --warn:#fbbf24; --err:#f87171;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%,#1e2a4a 0%,var(--bg) 60%);color:var(--ink);min-height:100vh;font-size:16px;line-height:1.45}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+
+/* HEADER */
+header{background:rgba(30,41,59,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:16px;font-weight:700;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lang-bar{display:flex;gap:6px}
+.lang-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;font-size:12px;transition:.15s}
+.lang-btn.active{background:var(--accent-grad);color:#0f172a;border-color:transparent}
+
+/* TABS */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px;background:transparent;position:sticky;top:58px;z-index:15}
+.tab-btn{min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--mut);font-weight:600;font-size:11px;cursor:pointer;padding:4px;transition:.15s}
+.tab-btn.active{background:var(--accent-grad);color:#0f172a;border-color:transparent;box-shadow:0 4px 18px rgba(99,102,241,.35)}
+
+main{max-width:820px;margin:0 auto;padding:12px 14px 32px}
+
+/* CARDS */
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;margin:8px 0 2px;font-weight:700}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:700}
+
+/* BUTTONS */
+.btn-primary{width:100%;min-height:50px;border:none;border-radius:999px;background:var(--accent-grad);color:#0f172a;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px;transition:.15s;box-shadow:0 6px 20px rgba(99,102,241,.3)}
+.btn-primary:active{transform:scale(.98)}
+.btn-alt{width:100%;min-height:50px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;margin-top:10px;transition:.15s}
+.btn-alt:active{background:var(--surface)}
+.btn-rec{background:linear-gradient(135deg,#f43f5e,#f87171);border:none;color:#fff}
+.btn-rec.recording{animation:pulse 1s infinite}
+.btn-danger{color:var(--err);border-color:var(--err);background:transparent}
+@keyframes pulse{50%{opacity:.55}}
+
+/* BOXES */
+.remedy-box{background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.35);border-radius:var(--radius-sm);padding:12px;margin-top:12px}
+.chem-box{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:var(--radius-sm);padding:12px;margin-top:12px}
+.step{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-weight:600;font-size:13.5px}
+
+/* BADGES */
+.badge{font-weight:700;font-size:11px;padding:4px 10px;border-radius:999px;display:inline-block;letter-spacing:.3px}
+.badge-danger{color:#fca5a5;background:rgba(248,113,113,.15)}
+.badge-warn{color:#fcd34d;background:rgba(251,191,36,.15)}
+.badge-info{color:#7dd3fc;background:rgba(34,211,238,.15)}
+
+/* SEARCH */
+.search{width:100%;padding:14px 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;margin-bottom:14px;background:var(--surface);color:var(--ink)}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+.search::placeholder{color:var(--mut)}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--mut);font-size:13px;cursor:pointer;font-weight:600;transition:.15s}
+.chip.on{background:var(--accent-grad);color:#0f172a;border-color:transparent}
+
+/* TEXT */
+.muted{color:var(--mut);font-size:12.5px}
+.disclaimer{text-align:center;font-size:12px;color:var(--mut);margin-top:18px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.box{border-left:3px solid var(--accent-2);background:var(--surface-2);padding:10px 14px;margin:8px 0;border-radius:0 10px 10px 0;font-size:13.5px}
+
+/* LINKS */
+a.call-link{display:inline-block;margin-top:10px;background:var(--accent-grad);color:#0f172a;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px}
+
+/* RECORDING */
+.rec-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rec-row>*{flex:1 1 140px;margin-top:0}
+
+/* STATUS */
+.status{padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;margin-top:10px;text-align:center;border:1px solid var(--line)}
+.status.ok{background:rgba(52,211,153,.1);color:var(--ok);border-color:rgba(52,211,153,.35)}
+.status.err{background:rgba(248,113,113,.1);color:var(--err);border-color:rgba(248,113,113,.35)}
+.status.info{background:var(--surface-2);color:var(--mut)}
+
+/* MISC */
+input[type=file]{display:none}
+.settings-grid{display:grid;gap:10px}
+.spk-active{animation:pulse 1.2s infinite}
+
+/* VERSION PILL */
+.ver-badge{position:fixed;bottom:16px;right:16px;font-size:11px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--mut);z-index:30;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.ver-badge.has-update{background:var(--accent-grad);color:#0f172a;border-color:transparent}
+
+/* RECORDING BARS */
+.rec-item{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.rec-item button{flex:1 1 auto;min-height:44px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.rec-item .rec-del{color:var(--err);border-color:var(--err);background:transparent}
+.rec-badge{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(52,211,153,.15);color:var(--ok);display:inline-block;margin-left:6px}
+
+@media print{header,.tabs,.btn-primary,.btn-alt,.rec-row,.lang-bar,.ver-badge,.rec-item{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="app-title">Farm Doctor Zimbabwe</h1>
+  <div class="lang-bar">
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="sn">SN</button>
+    <button class="lang-btn" data-lang="nd">ND</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="diagnose">🔍</button>
+  <button class="tab-btn" data-tab="crops">🌾</button>
+  <button class="tab-btn" data-tab="shops">🏪</button>
+  <button class="tab-btn" data-tab="settings">⚙️</button>
+</nav>
+
+<main>
+  <div id="content"></div>
+  <div id="disclaimer" class="disclaimer"></div>
+</main>
+
+<div class="ver-badge" id="ver-badge" onclick="doUpdateCheck()">v—</div>
+
+<script>
+/* =========================================================
+   FARM DOCTOR ZIMBABWE — CasaOS GUI + TTS + Voice Recording
+   Languages: English · ChiShona · IsiNdebele (Matabeleland)
+   ========================================================= */
+const APP_VERSION = "1.1.0";
+const DATA_VERSION = "2025.01";
+const UPDATE_URL = "";
+const STORAGE = {lang:"fd_lang", pack:"fd_pack", rec:"fd_recordings", ver:"fd_data_ver", update:"fd_last_update"};
+
+/* ---------- UI STRINGS ---------- */
+const UI = {
+  en:{
+    title:"Farm Doctor Zimbabwe",diagnose:"Diagnose",crops:"Crops",shops:"Agro-Shops",settings:"Settings",
+    search:"Search: yellow leaves, worms, aphids...",
+    speak:"🔊 Read Aloud",stop:"⏹ Stop",
+    record:"🎙 Record Voice",stopRec:"⏹ Stop Recording",playRec:"▶ Play",deleteRec:"🗑 Delete",
+    remedy:"HOME REMEDY FIRST",chem:"CHEMICAL OPTION SECOND",
+    warn:"Try home remedy first for 3 days. If no change, ask at agro-shop.",
+    call:"CALL SHOP",
+    disclaimer:"General advice, not a registered pesticide recommendation. For serious outbreaks, contact Agritex.",
+    noResults:"No matches. Try different words.",
+    all:"All",nutrition:"Nutrition",pests:"Pests",diseases:"Diseases",soil:"Soil",
+    settings_title:"Settings & Updates",
+    download_lang:"⬇ Download Language Pack (CSV)",download_gt:"⬇ Download for Google Translate",
+    import_lang:"⬆ Import Translated File",reset:"↺ Reset to Built-in Text",
+    check_update:"🔄 Check for Updates",
+    update_ok:"✅ Up to date",update_avail:"📥 Update available",update_off:"📴 Offline — cannot check",
+    version:"Version",data_version:"Data",last_check:"Last checked",
+    how:"Translate: 1) Download Sheets. 2) Open in Google Sheets (File→Import). Columns C,D auto-translate. 3) File→Download→CSV. 4) Import here.",
+    rec_saved:"Voice note saved",rec_playing:"Playing recording...",rec_err:"Mic permission denied or unsupported",
+    tts_warn:"Voice not available on this device",
+    planting:"Planting",care:"Care & Pests",harvest:"Harvest",crop_label:"Crops & how to grow them",
+    stop_speak:"⏹ Stop Reading",speaking:"Reading aloud...",
+    no_mic:"🎙 Recording not available on this device",mic_ok:"🎙 Voice recording available",
+    speak_crop:"🔊 Read crop guide",speak_shop:"🔊 Read shop info",
+    rec_crop:"🎙 Record crop note",rec_shop:"🎙 Record shop note"
+  },
+  sn:{
+    title:"Chiremba Wezvirimwa",diagnose:"Ongorora",crops:"Zvirimwa",shops:"Zvitoro",settings:"Zvirongwa",
+    search:"Tsvaga: mashizha yero, makonye, inda...",
+    speak:"🔊 Verenga",stop:"⏹ Mira",
+    record:"🎙 Rekodha Inzwi",stopRec:"⏹ Mira Kurekodha",playRec:"▶ Ridza",deleteRec:"🗑 Bvisa",
+    remedy:"MUSHONGA WEPAMBA KUTANGA",chem:"MUSHONGA WECHITORO CHEPIRI",
+    warn:"Edza mushonga wepamba kwemazuva matatu kutanga. Kana pasina shanduko, bvunza kuchitoro.",
+    call:"FONERA CHITORO",
+    disclaimer:"Izvi zanowo zvayo, kwete kurayira mushonga wakanyoreswa. Kana dambudziko rakakura, taura naAgritex.",
+    noResults:"Hapana zvakawanikwa. Edza mamwe mazwi.",
+    all:"Zvose",nutrition:"Kushomeka Kwechikafu",pests:"Zvipukanana",diseases:"Zvirwere",soil:"Ivhu",
+    settings_title:"Zvirongwa neKuvandudza",
+    download_lang:"⬇ Dhawunirodha Mutauro (CSV)",download_gt:"⬇ Dhawunirodha yeGoogle Translate",
+    import_lang:"⬆ Isa Faira Rakashandurwa",reset:"↺ Dzoserera Pamashoko Ekutanga",
+    check_update:"🔄 Tarisa Kuvandudza",
+    update_ok:"✅ App yazvino",update_avail:"📥 Kuvandudza kuripo",update_off:"📴 Hapana internet",
+    version:"Shanduro",data_version:"Data",last_check:"Yakatariswa",
+    how:"Kushandura: 1) Dhawunirodha Sheets. 2) Vhura muGoogle Sheets. Makoramu C,D anozvishandura. 3) Download CSV. 4) Isa pano.",
+    rec_saved:"Rekodhi yakachengetwa",rec_playing:"Kuridza rekodhi yako...",rec_err:"Mikrofoni haiwanikwe",
+    tts_warn:"Inzwi harisi kuwanikwa pachishandiso",
+    planting:"Kudyara",care:"Kuchengeta",harvest:"Kukohwa",crop_label:"Zvirimwa nemashandisirwo azvo",
+    stop_speak:"⏹ Mira Kuverenga",speaking:"Kuri kuverenga...",
+    no_mic:"🎙 Kurekodha hakuwanikwi pachishandiso",mic_ok:"🎙 Kurekodha kunowanikwa",
+    speak_crop:"🔊 Verenga gwara rezvirimwa",speak_shop:"🔊 Verenga ruzivo rwechitoro",
+    rec_crop:"🎙 Rekodha zano rezvirimwa",rec_shop:"🎙 Rekodha zano rechitoro"
+  },
+  nd:{
+    title:"Udokotela Wezilimo",diagnose:"Hlola",crops:"Izitshalo",shops:"Izitolo",settings:"Izilungiselelo",
+    search:"Dinga: amahlamvu aphuzi, izibungu, izinambuzane...",
+    speak:"🔊 Funda",stop:"⏹ Yeka",
+    record:"🎙 Rekhoda Izwi",stopRec:"⏹ Yeka Ukurekhoda",playRec:"▶ Dlala",deleteRec:"🗑 Susa",
+    remedy:"UMUTHI WASEKHAYA KUQALA",chem:"UMUTHI WESITOLO OKWESIBILI",
+    warn:"Zama umuthi wasekhaya kuqala okwensuku ezintathu. Nxa kungatshintshi, buza esitolo.",
+    call:"SHAYA UCINGO",
+    disclaimer:"Lesi yiseluleko jikelele, hatshi isinqumo somuthi obhalisiweyo. Thintana leAgritex.",
+    noResults:"Akukho okutholakele. Zama amanye amagama.",
+    all:"Konke",nutrition:"Ukusweleka Kwezakudla",pests:"Izinambuzane",diseases:"Izifo",soil:"Umhlabathi",
+    settings_title:"Izilungiselelo Lokubuyekeza",
+    download_lang:"⬇ Layisha Ulimi (CSV)",download_gt:"⬇ Layisha ye-Google Translate",
+    import_lang:"⬆ Faka Ifayili Elahunyushiweyo",reset:"↺ Buyela Embhalweni Eyakhiwe",
+    check_update:"🔄 Hlola Ukubuyekeza",
+    update_ok:"✅ I-app isesikhathini",update_avail:"📥 Ukubuyekeza kukhona",update_off:"📴 Akukho i-inthanethi",
+    version:"Inguqulo",data_version:"Idatha",last_check:"Kuhlolwe",
+    how:"Ukuhumusha: 1) Layisha iSheets. 2) Vula kuGoogle Sheets. 3) Download CSV. 4) Faka lapha.",
+    rec_saved:"Irekhodi igciniwe",rec_playing:"Kudlalwa irekhodi yakho...",rec_err:"Imakrofoni ayitholakali",
+    tts_warn:"Izwi alitholakali kule divayisi",
+    planting:"Ukutshala",care:"Ukunakekela",harvest:"Ukuvuna",crop_label:"Izitshalo lendlela zokukhula",
+    stop_speak:"⏹ Yeka Ukufunda",speaking:"Kufundwa...",
+    no_mic:"🎙 Ukurekhoda akukho kule divayisi",mic_ok:"🎙 Ukurekhoda kukhona",
+    speak_crop:"🔊 Funda incwadi yezitshalo",speak_shop:"🔊 Funda ngomthengisi",
+    rec_crop:"🎙 Rekhoda iseluleko sezitshalo",rec_shop:"🎙 Rekhoda iseluleko sesitolo"
+  }
+};
+
+/* ---------- PROBLEMS DATA (unchanged; nd = Matabeleland IsiNdebele) ---------- */
+const PROBLEMS = [
+  {id:"aphids",type:"pest",names:{en:"Aphids",sn:"Inda Dzezvirimwa",nd:"Izinambuzane ezincane ezidonsa ubisi"},
+   scientific:"Aphis gossypii",symptoms:"Tiny green or black bugs clustered under curled, sticky leaves.",
+   keywords:["aphids","tiny bugs","sticky","curled leaves","ants","inda"],
+   remedy:{en:[{text:"Mix 1 spoon mild dish soap in 1 litre of water."},{text:"Add crushed garlic and chilli, then strain well."},{text:"Spray under leaves early in the morning for 3 days."}],
+    sn:[{text:"Sanganisa chipunu chimwe chesipo nyoro mumarita rimwe remvura."},{text:"Wedzera gariki nemhiripiri yakatswiwa wobva wasefa."},{text:"Fafaidza pasi pemashizha mangwanani kwemazuva matatu."}],
+    nd:[{text:"Hlanganisa isipunu esisodwa sensipho ethambileyo emanzini elitha elilodwa."},{text:"Faka ugalikhi ocolisiweyo lepelepele, bese uhlunga kuhle."},{text:"Fafaza ngaphansi kwamahlamvu ekuseni insuku ezintathu."}]},
+   chemical:"Imidacloprid or Dimethoate",
+   audio:{en:"This looks like Aphids. Tiny bugs suck sap and make leaves curl. Mix one spoon of mild soap with water and crushed chilli, then spray under the leaves for three days.",
+    sn:"Izvi zvinoita senda dzezvirimwa. Sanganisa sipo nyoro nemhiripiri mumvura ufafaidze pasi pemashizha kwemazuva matatu.",
+    nd:"Lokhu kubonakala kuyizinambuzane ezincane ezidonsa ubisi. Hlanganisa isipunu sensipho ethambileyo lamanzi lepelepele elicolisiweyo, bese ufafaza ngaphansi kwamahlamvu insuku ezintathu."}},
+
+  {id:"fall_armyworm",type:"pest",names:{en:"Fall Armyworm",sn:"Makonye Emuhonzi",nd:"Izibungu ezidla umumbu"},
+   scientific:"Spodoptera frugiperda",symptoms:"Ragged holes in maize leaves with sawdust-like droppings inside the funnel.",
+   keywords:["fall armyworm","worm","maize","holes","funnel","makonye","izibungu","umumbu"],
+   remedy:{en:[{text:"Pick out visible worms inside the maize funnel by hand."},{text:"Drop 1 pinch of dry wood ash or fine sand into the funnel."},{text:"Spray crushed chilli and neem water inside the whorl."}],
+    sn:[{text:"Nonga makonye ari mukati memuriwo wechibage nemaoko."},{text:"Isa madota akachena kana jecha rakanaka pakati pechibage."},{text:"Fafaidza mvura yemhiripiri yakatswiwa mukati memashizha."}],
+    nd:[{text:"Dobha izibungu ezibonakalayo phakathi komumbu ngezandla."},{text:"Faka umlotha owomileyo kumbe intlabathi encane phakathi komumbu."},{text:"Fafaza amanzi epelepele elihlanganiswe le-neem phakathi kwamahlamvu."}]},
+   chemical:"Emamectin Benzoate",
+   audio:{en:"This is Fall Armyworm. Worms hide in the maize funnel and chew big holes. Pick them out by hand, put dry wood ash in the funnel, and spray chilli water.",
+    sn:"Aya makonye eFall Armyworm ari kudya chibage. Anonga nemaoko, uise madota mukati mechibage, ufafaidze mvura yemhiripiri.",
+    nd:"Lezi yizibungu zomumbu. Zidobhe ngezandla, ufake umlotha phakathi komumbu, ufafaze amanzi epelepele."}},
+
+  {id:"cutworm",type:"pest",names:{en:"Cutworm",sn:"Makonye Anocheka Dzinde",nd:"Izibungu eziquma iziqu"},
+   scientific:"Agrotis ipsilon",symptoms:"Young seedlings cut off clean right at the soil surface overnight.",
+   keywords:["cutworm","cut stem","seedling cut","fallen seedling","anocheka"],
+   remedy:{en:[{text:"Dig gently around cut stems at dawn and remove grey worms."},{text:"Spread a ring of wood ash around every young plant base."},{text:"Place a small cardboard or bottle collar around seedlings."}],
+    sn:[{text:"Chera zvinyoronyoro pasi pedzinde rakachekwa mangwanani ubvise konye."},{text:"Mwaya madota kutenderera dzinde remuchero mudiki."},{text:"Isa chidziviriro chepepa kana bhodhoro rakatenderedza dzinde."}],
+    nd:[{text:"Gubha kancane eduze kweziqu eziqunywe ekuseni ukhiphe izibungu ezimpunga."},{text:"Thela umlotha uzungeze isiqu sesitshalo esincane."},{text:"Biyela isiqu ngephepha eliqinileyo kumbe ngebhodlela elisikiweyo."}]},
+   chemical:"Lambda-cyhalothrin",
+   audio:{en:"This is Cutworm. Grey worms hide in the soil and cut young stems at night. Dig around cut plants early morning to remove worms, and ring stems with wood ash.",
+    sn:"Aya makonye ecutworm anocheka miti midiki usiku. Chera pasi mangwanani ubvise makonye uise madota akatenderedza dzinde.",
+    nd:"Lezi yizibungu eziquma iziqu. Zihlala emhlabathini ziqume iziqu ezincane ebusuku. Gubha emhlabathini ekuseni ukhiphe izibungu, bese uthela umlotha ezansi kwesitshalo."}},
+
+  {id:"whitefly",type:"pest",names:{en:"Whitefly",sn:"Nhunzi Chena",nd:"Izimpukane ezimhlophe"},
+   scientific:"Bemisia tabaci",symptoms:"Clouds of tiny white flies lift off when leaves are shaken; sticky honeydew.",
+   keywords:["whitefly","white flies","flying bugs","tomato","honeydew","nhunzi chena"],
+   remedy:{en:[{text:"Mix 1 spoon mild soap in 1 litre of water."},{text:"Add 2 spoons crushed aloe gel and stir well."},{text:"Spray the undersides of leaves in the late afternoon."}],
+    sn:[{text:"Sanganisa chipunu chesipo nyoro mumarita rimwe remvura."},{text:"Wedzera zvipunu zviviri zvemvura yegavakava."},{text:"Fafaidza pasi pemashizha zuva ravira."}],
+    nd:[{text:"Hlanganisa isipunu sensipho ethambileyo emanzini elitha elilodwa."},{text:"Faka amanzi e-aloe acolisiweyo izipunu ezimbili, bese uxuba kuhle."},{text:"Fafaza ngaphansi kwamahlamvu ntambama."}]},
+   chemical:"Acetamiprid or Imidacloprid",
+   audio:{en:"This is Whitefly. Tiny white insects fly up when you touch the leaves. Mix mild soap and crushed aloe in water, then spray underneath the leaves.",
+    sn:"Idzi inhunzi chena. Sanganisa sipo nyoro nemvura yegavakava ufafaidze pasi pemashizha.",
+    nd:"Lezi yizimpukane ezincane ezimhlophe. Ziphapha lapho uthinta amahlamvu. Hlanganisa insipho ethambileyo le-aloe emanzini, bese ufafaza ngaphansi kwamahlamvu."}},
+
+  {id:"red_spider_mite",type:"pest",names:{en:"Red Spider Mite",sn:"Zvitutu Zvitsvuku",nd:"Izibungu ezibomvu ezincane"},
+   scientific:"Tetranychus urticae",symptoms:"Fine webbing under speckled yellow or bronze leaves in hot dry weather.",
+   keywords:["red spider mite","webbing","speckled","bronze leaves","dry hot","zvitutu"],
+   remedy:{en:[{text:"Wash under leaves firmly with clean water to break webs."},{text:"Spray garlic and chilli soap water under every leaf."},{text:"Water plants regularly and add mulch to cool the soil."}],
+    sn:[{text:"Geza pasi pemashizha nemvura yakachena kubvisa dandadzi."},{text:"Fafaidza mvura yegariki nemhiripiri ine sipo shoma."},{text:"Diridza zvakanaka uise uswa hwakaoma pasi pemiti."}],
+    nd:[{text:"Geza ngaphansi kwamahlamvu ngamanzi ahlanzekileyo ukuze udabule izindwangu zazo."},{text:"Fafaza amanzi egariki lepelepele elensipho ngaphansi kwelamuhlamvu ngamunye."},{text:"Thelela izitshalo njalo, ufake utshani obomileyo emhlabathini ukuze kuphole."}]},
+   chemical:"Abamectin",
+   audio:{en:"This is Red Spider Mite. Tiny red mites spin fine webs under dry leaves. Wash under the leaves with water, spray garlic chilli soap water, and keep the soil mulched.",
+    sn:"Izvi zvitutu zvitsvuku zvinoita dandadzi pasi pemashizha. Geza nemvura ufafaidze gariki nemhiripiri ine sipo.",
+    nd:"Lezi yizinambuzane ezibomvu ezincane ezakha izindwangu ngaphansi kwamahlamvu omileyo. Geza ngaphansi kwamahlamvu ngamanzi, fafaza amanzi egariki lepelepele, bese ugcina umhlabathi ufakwe utshani."}},
+
+  {id:"termites",type:"pest",names:{en:"Termites",sn:"Ishwa / Muchenje",nd:"Umuhlwa"},
+   scientific:"Macrotermes spp.",symptoms:"Mud tunnels on stems and chewed roots causing plants to dry and fall over.",
+   keywords:["termites","mud tunnels","chewed roots","ishwa","muchenje","umuhlwa"],
+   remedy:{en:[{text:"Mix wood ash around the base of stems and into topsoil."},{text:"Soak crushed aloe leaves overnight and pour around roots."},{text:"Keep crop residues away from live stems and add well-rotted compost."}],
+    sn:[{text:"Mwaya madota kutenderera midzi nedzinde remuti."},{text:"Nyika mashizha egavakava mumvura usiku hwose udire pamidzi."},{text:"Bvisa mashanga akaoma pedyo nedzinde uise manyowa akawora."}],
+    nd:[{text:"Thela umlotha uzungeze iziqu lempande zesitshalo, bese uwufaka emhlabathini ongaphezulu."},{text:"Cwilisa amahlamvu e-aloe acolisiweyo emanzini ubusuku bonke, bese uthela empandeni."},{text:"Susa amahlanga omileyo eduze kweziqu eziphilayo, ufake umquba ovuthiweyo kuhle."}]},
+   chemical:"Bifenthrin or Fipronil",
+   audio:{en:"This is Termites. They build mud tunnels and eat roots. Spread wood ash around stems, pour soaked aloe water on the soil, and remove dry stalks near plants.",
+    sn:"Iyi ishwa kana muchenje unodya midzi. Isa madota nemvura yegavakava kutenderera midzi yemuti.",
+    nd:"Lo ngumuhlwa. Wakha imigudu yodaka, udla izimpande. Thela umlotha uzungeze iziqu, thela amanzi e-aloe emhlabathini, bese ususa amahlanga omileyo eduze kwezitshalo."}},
+
+  {id:"mealybug",type:"pest",names:{en:"Mealybug",sn:"Tupukanana Twakaita Sedonje",nd:"Izinambuzane ezinjengedonje"},
+   scientific:"Planococcus citri",symptoms:"White cotton-like waxy clusters in leaf joints and stems.",
+   keywords:["mealybug","cotton","white fuzzy","wax","stem joints","donje"],
+   remedy:{en:[{text:"Wipe off white waxy clusters with a damp cloth."},{text:"Mix 1 spoon soap and 1 spoon cooking oil in 1 litre water."},{text:"Spray directly on stem joints and repeat after 3 days."}],
+    sn:[{text:"Pukuta zvikwata zvichena zvakaita sedonje nejira nyoro."},{text:"Sanganisa chipunu chesipo nechamafuta ekubikisa mumarita rimwe remvura."},{text:"Fafaidza pamajoini edzinde udzokorore mushure memazuva matatu."}],
+    nd:[{text:"Sula izinto ezimhlophe ezinjengedonje ngendwangu emanzi."},{text:"Hlanganisa isipunu sensipho lesipunu samafutha okupheka emanzini elitha elilodwa."},{text:"Fafaza ngqo lapho kuhlangana khona iziqu lamahlamvu, bese uphinda ngemva kwensuku ezintathu."}]},
+   chemical:"Imidacloprid or Profenofos",
+   audio:{en:"This is Mealybug. White cottony insects hide in stem joints. Wipe them off with a cloth and spray water mixed with mild soap and one spoon of cooking oil.",
+    sn:"Utwu itupukanana twakaita sedonje. Pukuta nejira ufafaidze mvura yesipo nemafuta mashoma.",
+    nd:"Lezi yizinambuzane ezinjengedonje. Zihlala lapho kuhlangana khona iziqu lamahlamvu. Zisule ngendwangu, bese ufafaza amanzi ahlanganiswe lensipho ethambileyo lamafutha okupheka."}},
+
+  {id:"stem_borer",type:"pest",names:{en:"Stem Borer",sn:"Makonye Anopinda Mudzinde",nd:"Izibungu ezingena esiqu"},
+   scientific:"Busseola fusca",symptoms:"Small pinholes in young leaves and dead central shoots (dead heart) in maize/sorghum.",
+   keywords:["stem borer","dead heart","pinholes","maize stalk","mudzinde"],
+   remedy:{en:[{text:"Put a pinch of wood ash mixed with dry soil into the funnel."},{text:"Drop 1 spoon of neem or chilli water into the plant whorl."},{text:"Destroy old dry maize stalks after harvest to break the cycle."}],
+    sn:[{text:"Isa madota akasanganiswa nevhu rakaoma mukati memuriwo wechibage."},{text:"Dira chipunu chimwe chemvura yemhiripiri mukati mechibage."},{text:"Bvisa kana kupisa mashanga akwegura mushure mekukohwa."}],
+    nd:[{text:"Faka umlotha ohlanganiswe lomhlabathi owomileyo phakathi komumbu."},{text:"Thela isipunu samanzi epelepele kumbe e-neem phakathi komumbu."},{text:"Quma amahlanga amadala omileyo ngemva kokuvuna ukuze udabule umjikelezo."}]},
+   chemical:"Carbaryl or Beta-cyfluthrin granules",
+   audio:{en:"This is Stem Borer. Worms bore into maize and sorghum stalks causing dead centre shoots. Put wood ash and dry soil into the funnel and remove old stalks after harvest.",
+    sn:"Aya makonye anopinda mudzinde rechibage kana mapfunde. Isa madota nevhu rakaoma mukati mechibage.",
+    nd:"Lezi yizibungu ezingena esiqu. Zingena emiqubeni yomumbu lamabele, zibangele ukufa kwesihloko. Faka umlotha lomhlabathi owomileyo phakathi komumbu, bese ususa amahlanga amadala ngemva kokuvuna."}},
+
+  {id:"diamondback_moth",type:"pest",names:{en:"Diamondback Moth",sn:"Makonye Emukabichi",nd:"Izibungu zekhabetshisi"},
+   scientific:"Plutella xylostella",symptoms:"Small green caterpillars eating window-like holes in cabbage, rape, and covo leaves.",
+   keywords:["diamondback","cabbage","rape","covo","green worm","window holes","kabichi"],
+   remedy:{en:[{text:"Boil garlic and chilli in water, cool, and add 1 spoon soap."},{text:"Spray both sides of cabbage and rape leaves twice a week."},{text:"Squash small green caterpillars found under leaves."}],
+    sn:[{text:"Bika gariki nemhiripiri mumvura, tonhodza, uise chipunu chesipo."},{text:"Fafaidza kumativi ose emashizha ekabichi nemuriwo."},{text:"Bvisa makonye madiki egirini ari pasi pemashizha."}],
+    nd:[{text:"Bilisa ugalikhi lepelepele emanzini, pholisa, bese ufaka isipunu sensipho."},{text:"Fafaza nhlangothi zombili zamahlamvu ekhabetshisi lerape kabili ngeviki."},{text:"Cindezela izibungu ezincane eziluhlaza ezitholakala ngaphansi kwamahlamvu."}]},
+   chemical:"Bacillus thuringiensis (Bt) or Emamectin Benzoate",
+   audio:{en:"This is Diamondback Moth caterpillar on cabbage or rape. Spray cooled garlic and chilli soap water on both sides of the leaves and pick off green worms.",
+    sn:"Aya makonye anodyira kabichi nemuriwo. Fafaidza mvura yegariki nemhiripiri ine sipo pamashizha ose.",
+    nd:"Lezi yizibungu zekhabetshisi lerape. Fafaza amanzi egariki lepelepele apholileyo elensipho nhlangothi zombili zamahlamvu, bese udobha izibungu eziluhlaza."}},
+
+  {id:"leafminer",type:"pest",names:{en:"Leafminer",sn:"Makonye Anonyora Mumashizha",nd:"Izibungu ezenza imigqa emahlamvwini"},
+   scientific:"Liriomyza spp.",symptoms:"Winding white squiggly tunnels inside green leaves.",
+   keywords:["leafminer","tunnels","squiggly lines","white lines","mitsetse"],
+   remedy:{en:[{text:"Remove and burn or bury heavily mined lower leaves."},{text:"Spray crushed neem or aloe soap water every 4 days."},{text:"Avoid over-fertilizing with nitrogen which attracts flies."}],
+    sn:[{text:"Bvisa mashizha epasi ane mitsetse michena uwafushire kana kupisa."},{text:"Fafaidza mvura yegavakava inesipo mazuva mana oga oga."},{text:"Usanyanyise fetiraiza yenitrogen pamuriwo."}],
+    nd:[{text:"Khipha amahlamvu aphansi alomigqa emhlophe uwagqibe kumbe uwatshise."},{text:"Fafaza amanzi e-aloe kumbe e-neem elensipho nsuku zonke ezi-4."},{text:"Gwema ukufaka umanyolo we-nitrogen omningi okhangela izimpukane."}]},
+   chemical:"Abamectin or Cyromazine",
+   audio:{en:"This is Leafminer. Tiny maggots tunnel inside leaves making white squiggly lines. Remove badly mined leaves and spray aloe or neem soap water.",
+    sn:"Aya makonye anoita mitsetse michena mukati memashizha. Bvisa mashizha akarwara ufafaidze mvura yegavakava.",
+    nd:"Lezi yizibungu ezenza imigqa emahlamvwini. Khipha amahlamvu alimazekileyo, bese ufafaza amanzi e-aloe kumbe e-neem elensipho."}},
+
+  {id:"powdery_mildew",type:"disease",names:{en:"Powdery Mildew",sn:"Chirwere Chehupfu Huchena",nd:"Umkhuhlane wempuphu emhlophe"},
+   scientific:"Podosphaera xanthii",symptoms:"White flour-like powder covering top surfaces of leaves.",
+   keywords:["powdery mildew","white powder","flour","dusty leaves","hupfu huchena"],
+   remedy:{en:[{text:"Mix 1 spoon baking soda and 1 spoon soap in 1 litre water."},{text:"Spray infected leaves lightly in the morning."},{text:"Remove crowded leaves so sunlight and air dry the crop."}],
+    sn:[{text:"Sanganisa chipunu chebhekingi soda nechesipo mumarita rimwe remvura."},{text:"Fafaidza pamashizha ane hupfu mangwanani."},{text:"Tapudza mashizha akawandisa kuti mhepo nezuva zvipinde."}],
+    nd:[{text:"Hlanganisa isipunu se-baking soda lesipunu sensipho emanzini elitha elilodwa."},{text:"Fafaza kancane emahlamvwini alomkhuhlane ekuseni."},{text:"Susa amahlamvu aminyeneyo ukuze ilanga lomoya kungene kuhle."}]},
+   chemical:"Wettable Sulphur or Azoxystrobin",
+   audio:{en:"This is Powdery Mildew. A white flour-like fungus covers leaves. Mix one spoon of baking soda and one spoon of mild soap in one litre of water and spray in the morning.",
+    sn:"Ichi chirwere chehupfu huchena pamashizha. Sanganisa bhekingi soda nesipo mumvura ufafaidze mangwanani.",
+    nd:"Lo ngumkhuhlane wempuphu emhlophe. Umkhuhlane omhlophe njengompuphu ugubuzela amahlamvu. Hlanganisa isipunu se-baking soda lensipho emanzini elitha elilodwa, bese ufafaza ekuseni."}},
+
+  {id:"late_blight",type:"disease",names:{en:"Late Blight",sn:"Chirwere Chekutsvarara Kwemashizha",nd:"Umkhuhlane wokubola okumnyama"},
+   scientific:"Phytophthora infestans",symptoms:"Large dark water-soaked brown patches on tomato or potato leaves and stems.",
+   keywords:["late blight","dark patches","tomato rot","potato rot","wet weather"],
+   remedy:{en:[{text:"Cut and burn dark blighted leaves immediately; do not compost."},{text:"Spray baking soda and soap water to slow spore spread."},{text:"Water at the soil base only, never wet the leaves."}],
+    sn:[{text:"Cheka mashizha matema akarwara uwapise; usaise mumanyowa."},{text:"Fafaidza mvura yebhekingi soda nesipo kudzivirira kupararira."},{text:"Diridza pasi pamidzi chete, usanyorovesa mashizha."}],
+    nd:[{text:"Sika amahlamvu amnyama abolileyo uwatshise masinyane; ungawafaki emqubeni."},{text:"Fafaza amanzi e-baking soda lensipho ukuze unciphise ukusabalala kwembewu."},{text:"Thelela amanzi ezansini kuphela, ungangenisi amahlamvu."}]},
+   chemical:"Mancozeb or Metalaxyl + Copper",
+   audio:{en:"This is Late Blight, common on tomatoes and potatoes in wet weather. Remove and burn dark leaves right away, water only at the soil base, and spray baking soda water.",
+    sn:"Ichi chirwere cheLate Blight chinorwisa madomasi nemabatatisi. Bvisa mashizha matema uwapise udiridze pasi chete.",
+    nd:"Lo ngumkhuhlane wokubola okumnyama, ovamile kutamatisi lamazambane ngesikhathi sezulu eliswakanyayo. Susa amahlamvu amnyama uwatshise masinyane, thelela ezansini kuphela, bese ufafaza amanzi e-baking soda."}},
+
+  {id:"early_blight",type:"disease",names:{en:"Early Blight",sn:"Chirwere Chemachira Ane Zviwindi",nd:"Amabala ansundu alendilinga"},
+   scientific:"Alternaria solani",symptoms:"Brown spots with target-like rings on older lower leaves surrounded by yellow.",
+   keywords:["early blight","target rings","brown spots","older leaves"],
+   remedy:{en:[{text:"Pick off spotted lower leaves near the ground."},{text:"Lay dry grass mulch on soil so rain does not splash spores up."},{text:"Feed plants compost tea to strengthen leaf growth."}],
+    sn:[{text:"Bvisa mashizha epasi ane mavara ebrown."},{text:"Wadza uswa hwakaoma pasi kuti mvura isakwese ivhu pamashizha."},{text:"Diridza mvura yemanyowa kuti chirimwa chisimbe."}],
+    nd:[{text:"Khipha amahlamvu aphansi alamabala ansundu eduze nomhlabathi."},{text:"Endlala utshani obomileyo emhlabathini ukuze imvula ingafafazi izifo phezulu."},{text:"Nikeza izitshalo itiye lomquba ukuze amahlamvu aqine."}]},
+   chemical:"Copper Oxychloride or Mancozeb",
+   audio:{en:"This is Early Blight. Lower leaves show brown target spots. Remove spotted lower leaves, add dry grass mulch on the ground, and feed with compost tea.",
+    sn:"Ichi chirwere cheEarly Blight pamashizha epasi. Bvisa mashizha ane mavara, uwadze uswa pasi pechirimwa.",
+    nd:"Lo ngumkhuhlane wamabala ansundu. Amahlamvu aphansi akhombisa amabala ansundu anjengendilinga. Khipha amahlamvu aphansi, endlala utshani obomileyo, bese unikeza itiye lomquba."}},
+
+  {id:"bacterial_wilt",type:"disease",names:{en:"Bacterial Wilt",sn:"Chirwere Chekuwoma Kwechirimwa",nd:"Ukubuna kwesitshalo"},
+   scientific:"Ralstonia solanacearum",symptoms:"Green plant wilts suddenly even when soil is wet; stem exudes milky ooze in water.",
+   keywords:["bacterial wilt","wilting","sudden wilt","ooze","kuwoma","ukubuna"],
+   remedy:{en:[{text:"Pull out wilted plants with roots and burn them far from the garden."},{text:"Mix wood ash into the empty planting hole to clean soil."},{text:"Do not plant tomatoes or potatoes there for 3 seasons; plant maize."}],
+    sn:[{text:"Dzura chirimwa chakawoma nemidzi yacho uchirase kana kupisa kure."},{text:"Isa madota mugomba rabviswa chirimwa."},{text:"Chinja mbeu: dyara chibage kwete madomasi panzvimbo iyoyo."}],
+    nd:[{text:"Siphuza izitshalo ezibunileyo lempande zazo, bese uzitshisa kude lensimu."},{text:"Faka umlotha emgodini wokutshala ongenalutho ukuze uhlanze umhlabathi."},{text:"Ungatshali utamatisi kumbe amazambane lapho okwamasizini amathathu; tshala umumbu."}]},
+   chemical:"No chemical cure — rotate crops and sanitize tools",
+   audio:{en:"This is Bacterial Wilt. Plants wilt while still green. Pull out sick plants and burn them, put wood ash in the hole, and plant maize or beans there next season instead of tomatoes.",
+    sn:"Ichi chirwere cheBacterial Wilt. Dzura muti wose warwara uwupise, uise madota mugomba, wochinja mbeu kuchibage.",
+    nd:"Lo ngumkhuhlane wokubuna. Izitshalo zibuna zisaluhlaza. Siphuza izitshalo ezigulayo uzitshise, faka umlotha emgodini, bese utshala umumbu kumbe ubhontshisi lapho esikhathini esizayo."}},
+
+  {id:"leaf_spot",type:"disease",names:{en:"Leaf Spot",sn:"Chirwere Chemavara Pamashizha",nd:"Amabala emahlamvwini"},
+   scientific:"Cercospora spp.",symptoms:"Small round brown or grey spots scattered across leaves.",
+   keywords:["leaf spot","spots","grey spots","brown dots","mavara","amabala"],
+   remedy:{en:[{text:"Remove badly spotted leaves and keep garden weed-free."},{text:"Spray garlic and aloe water onto remaining healthy leaves."},{text:"Space plants well and water in the morning."}],
+    sn:[{text:"Bvisa mashizha ane mavara akawanda uchenese sora."},{text:"Fafaidza mvura yegariki negavakava pamashizha asara."},{text:"Diridza mangwanani chete kuti mashizha awome."}],
+    nd:[{text:"Susa amahlamvu alamabala amanengi, bese uhlakula ukhula."},{text:"Fafaza amanzi egariki le-aloe emahlamvwini asele aphilileyo."},{text:"Hlukanisa izitshalo kuhle, bese uthelela amanzi ekuseni."}]},
+   chemical:"Copper Oxychloride",
+   audio:{en:"This is Leaf Spot. Round brown or grey spots appear on leaves. Pick off bad leaves, clear weeds, spray garlic and aloe water, and water early in the morning.",
+    sn:"Ichi chirwere chemavara pamashizha. Bvisa mashizha ane mavara, ufafaidze mvura yegariki negavakava.",
+    nd:"La ngamabala emahlamvwini. Amabala ansundu kumbe ampunga ayavela emahlamvwini. Khipha amahlamvu amabi, susa ukhula, fafaza amanzi egariki le-aloe, bese uthelela amanzi ekuseni."}},
+
+  {id:"downy_mildew",type:"disease",names:{en:"Downy Mildew",sn:"Chirwere Chekuchenuruka Pasi Pemashizha",nd:"Umkhuhlane ophuzi ngaphansi kwamahlamvu"},
+   scientific:"Pseudoperonospora cubensis",symptoms:"Angular yellow patches on upper leaf with grey-purple fuzz underneath.",
+   keywords:["downy mildew","angular yellow","purple fuzz","cucumber","squash","damp"],
+   remedy:{en:[{text:"Remove yellow fuzzy leaves before spores spread."},{text:"Spray weak baking soda water under and over leaves."},{text:"Train vines up sticks so air flows freely."}],
+    sn:[{text:"Bvisa mashizha akaita yero ane hupfu pasi pawo."},{text:"Fafaidza mvura yebhekingi soda shoma pasi nepamusoro."},{text:"Simudza miriwo nematanda kuti mhepo ipinde."}],
+    nd:[{text:"Khipha amahlamvu aphuzi aloboya ngaphansi ngaphambi kokuba imbewu isabalale."},{text:"Fafaza amanzi e-baking soda ebuthakathaka ngaphansi langaphezulu kwamahlamvu."},{text:"Phakamisa imifino ngezigodi ukuze umoya ungene kuhle."}]},
+   chemical:"Metalaxyl-M + Mancozeb",
+   audio:{en:"This is Downy Mildew. Yellow patches appear on top of leaves with grey fuzz underneath. Remove bad leaves, spray baking soda water, and lift vines off wet soil.",
+    sn:"Ichi chirwere cheDowny Mildew. Bvisa mashizha akarwara, fafaidza bhekingi soda, usimudze miriwo kubva pasi.",
+    nd:"Lo ngumkhuhlane we-Downy Mildew. Amabala aphuzi ayavela phezulu kwelamuhlamvu, kube loboya olumpunga ngaphansi. Khipha amahlamvu amabi, fafaza amanzi e-baking soda, bese uphakamisa imifino emhlabathini omanzi."}},
+
+  {id:"anthracnose",type:"disease",names:{en:"Anthracnose",sn:"Chirwere Chekuwora Kwemichero",nd:"Izilonda ezimnyama ezithelweni"},
+   scientific:"Colletotrichum spp.",symptoms:"Sunken dark circular spots on tomatoes, beans, mangoes, or peppers.",
+   keywords:["anthracnose","sunken spots","fruit rot","bean pod","mango spot"],
+   remedy:{en:[{text:"Harvest and discard rotting fruits and pods immediately."},{text:"Mulch beds and stake plants so fruits do not touch soil."},{text:"Spray baking soda and garlic water after rain."}],
+    sn:[{text:"Bvisa michero kana makanda akarwara pakarepo."},{text:"Wadza uswa pasi usungire miti kuti michero isagume ivhu."},{text:"Fafaidza mvura yebhekingi soda negariki kana mvura yanaya."}],
+    nd:[{text:"Vuna bese ulahla izithelo lamaphodi abolileyo masinyane."},{text:"Endlala imibhede, bese usekela izitshalo ukuze izithelo zingathinti umhlabathi."},{text:"Fafaza amanzi e-baking soda legariki ngemva kwezulu."}]},
+   chemical:"Azoxystrobin or Copper Oxychloride",
+   audio:{en:"This is Anthracnose, causing sunken dark spots on fruit and pods. Remove rotting fruit, keep plants staked above mulched soil, and spray garlic baking soda water.",
+    sn:"Ichi chirwere cheAnthracnose chinoora michero. Bvisa michero yakaora, usungire miti mudenga, uise uswa pasi.",
+    nd:"Lezi yizilonda ezimnyama ezibangela ukubola kwezithelo lamaphodi. Susa izithelo ezibolileyo, gcina izitshalo zisekelwe phezu komhlabathi ofakwe utshani, bese ufafaza amanzi egariki le-baking soda."}},
+
+  {id:"damping_off",type:"disease",names:{en:"Damping Off",sn:"Kuwora Kwedzinde Rembeu Diki",nd:"Ukubola kwezithombo ezincane"},
+   scientific:"Pythium spp.",symptoms:"Young seedlings pinch thin at the soil line, rot, and fall flat.",
+   keywords:["damping off","seedlings falling","nursery rot","pinched stem"],
+   remedy:{en:[{text:"Stop overwatering nursery beds and improve drainage."},{text:"Dust dry wood ash lightly over the nursery soil surface."},{text:"Thin crowded seedlings so air and morning sun dry stems."}],
+    sn:[{text:"Deredza kudiridza mubhedha wembeu mvura ichimira."},{text:"Mwaya madota akachena mashoma pamusoro pevhu rembeu."},{text:"Tapudza mbeu dzakamanikidzana kuti mhepo ipinde."}],
+    nd:[{text:"Yekela ukuthelela amanzi amanengi ezithombeni, bese uthuthukisa ukudonsa kwamanzi."},{text:"Thela umlotha owomileyo kancane phezu komhlabathi wezithombo."},{text:"Susa izithombo eziminyeneyo ukuze umoya lelanga lasekuseni kome iziqu."}]},
+   chemical:"Thiram or Captan seed/soil treatment",
+   audio:{en:"This is Damping Off in young seedlings. Too much water causes stem rot at soil level. Reduce watering, dust light wood ash on the nursery soil, and thin crowded seedlings.",
+    sn:"Uku kuwora kwembeu diki munursary. Deredza mvura, mwaya madota mashoma, utapudze mbeu dzakamanikidzana.",
+    nd:"Lokhu yikubola kwezithombo ezincane. Amanzi amanengi abangela ukubola kweziqu emhlabathini. Nciphisa ukuthelela amanzi, thela umlotha kancane emhlabathini, bese ususa izithombo eziminyeneyo."}},
+
+  {id:"nitrogen_deficiency",type:"nutrient_deficiency",names:{en:"Nitrogen Deficiency",sn:"Kushomeka KweNitrogen",nd:"Ukusweleka kwe-Nitrogen"},
+   scientific:"Nitrogen (N) Deficiency",symptoms:"Older bottom leaves turn uniform pale green then yellow from tip in a V-shape.",
+   keywords:["nitrogen","yellow leaves","pale green","bottom leaves yellow","mashizha yero"],
+   remedy:{en:[{text:"Soak chicken or cattle manure in water for 5 days (manure tea)."},{text:"Dilute 1 cup manure tea in 5 cups water and pour near roots."},{text:"Spread rich compost around stems and cover with mulch."}],
+    sn:[{text:"Nyika mupfudze wehuku kana wemombe mumvura kwemazuva mashanu."},{text:"Sanganisa mukombe umwe wemvura yemupfudze nemikombe mishanu yemvura udire pamidzi."},{text:"Isa manyowa akawora kutenderera dzinde."}],
+    nd:[{text:"Cwilisa umquba wenkukhu kumbe wenkomo emanzini insuku ezinhlanu (itiye lomquba)."},{text:"Hlanganisa ikhomitshi elilodwa letiye lomquba lamakhomitshi amahlanu amanzi, bese uthela empandeni."},{text:"Endlala umquba ovuthiweyo kuhle uzungeze iziqu, bese uwugubuzela ngotshani."}]},
+   chemical:"Ammonium Nitrate (AN) or Urea",
+   audio:{en:"This is Nitrogen Deficiency. Older lower leaves turn pale yellow and growth slows. Make manure tea by soaking cattle or chicken manure in water for five days, dilute, and pour around roots.",
+    sn:"Chirimwa chako chiri kushaya nitrogen, mashizha epasi akaita yero. Gadzira mvura yemupfudze udire pamidzi.",
+    nd:"Isitshalo sakho siswele i-Nitrogen. Amahlamvu aphansi aphenduka aphuzi, ukukhula kuyehla. Yenza itiye lomquba ngokucwilisa umquba emanzini insuku ezinhlanu, bese uthela empandeni."}},
+
+  {id:"phosphorus_deficiency",type:"nutrient_deficiency",names:{en:"Phosphorus Deficiency",sn:"Kushomeka KwePhosphorus",nd:"Ukusweleka kwe-Phosphorus"},
+   scientific:"Phosphorus (P) Deficiency",symptoms:"Stunted plants with dark green and purple/reddish tint on lower leaves.",
+   keywords:["phosphorus","purple leaves","reddish leaves","stunted","pepuru"],
+   remedy:{en:[{text:"Dig well-rotted compost or poultry manure into topsoil near roots."},{text:"Mix a handful of wood ash and crushed bone meal into the soil."},{text:"Keep soil evenly moist because cold dry soil blocks phosphorus."}],
+    sn:[{text:"Isa manyowa akawora kana mupfudze wehuku muvhu pedyo nemidzi."},{text:"Sanganisa madota mashoma nemafupa akatswiwa muvhu."},{text:"Diridza zvakafanira kuti midzi ikwanise kutora chikafu."}],
+    nd:[{text:"Faka umquba ovuthiweyo kumbe umquba wenkukhu emhlabathini ongaphezulu eduze kwempande."},{text:"Hlanganisa isandla somlotha lomhlabathi ocolisiweyo wamathambo emhlabathini."},{text:"Gcina umhlabathi umanzi ngokulinganayo ngoba umhlabathi owomileyo uvimbela i-phosphorus."}]},
+   chemical:"Compound D or Single Super Phosphate",
+   audio:{en:"This is Phosphorus Deficiency, shown by purple or reddish lower leaves. Work poultry manure or rich compost and a little wood ash into the topsoil around roots.",
+    sn:"Chirimwa chiri kushaya phosphorus, mashizha akaita pepuru. Isa mupfudze wehuku kana manyowa nemadota mashoma muvhu.",
+    nd:"Isitshalo siswele i-Phosphorus, okubonakala ngamahlamvu aphansi ansundu kumbe abomvu. Faka umquba wenkukhu kumbe umquba ovuthiweyo lomlotha kancane emhlabathini eduze kwempande."}},
+
+  {id:"potassium_deficiency",type:"nutrient_deficiency",names:{en:"Potassium Deficiency",sn:"Kushomeka KwePotassium",nd:"Ukusweleka kwe-Potassium"},
+   scientific:"Potassium (K) Deficiency",symptoms:"Brown scorched edges along outer margins of older leaves.",
+   keywords:["potassium","brown edges","scorched margins","burnt edges"],
+   remedy:{en:[{text:"Mix 1 handful of clean wood ash into soil around each plant."},{text:"Chop banana peels or plant waste and bury into compost around roots."},{text:"Water deeply after applying wood ash."}],
+    sn:[{text:"Sanganisa madota akachena mashoma muvhu rakatenderedza dzinde."},{text:"Cheka makanda emabhanana uwafushire muvhu pedyo nemidzi."},{text:"Diridza zvakanaka mushure mekuisa madota."}],
+    nd:[{text:"Hlanganisa isandla somlotha ohlanzekileyo emhlabathini ozungeze isitshalo ngasinye."},{text:"Sika amakhasi ebhanana kumbe imfucuza yezitshalo, bese uwufaka emqubeni eduze kwempande."},{text:"Thelela amanzi kakhulu ngemva kokufaka umlotha."}]},
+   chemical:"Muriate of Potash (MOP) or Potassium Sulphate",
+   audio:{en:"This is Potassium Deficiency. Leaf edges look scorched and brown. Wood ash is rich in potassium: mix a handful of wood ash and compost around the plant and water well.",
+    sn:"Chirimwa chiri kushaya potassium, mipendero yemashizha yakatsva. Isa madota akachena nemakanda emabhanana muvhu udiridze.",
+    nd:"Isitshalo siswele i-Potassium. Emaphethelweni amahlamvu atshile, ansundu. Umlotha ugcwele i-potassium: hlanganisa isandla somlotha lomquba kuzungeze isitshalo, bese uthelela amanzi kuhle."}},
+
+  {id:"calcium_deficiency",type:"nutrient_deficiency",names:{en:"Calcium Deficiency",sn:"Kushomeka KweCalcium",nd:"Ukusweleka kwe-Calcium"},
+   scientific:"Calcium (Ca) Deficiency",symptoms:"Dark sunken rot at the bottom of tomato/pepper fruits; deformed new leaf tips.",
+   keywords:["calcium","blossom end rot","bottom rot","black bottom tomato","curled tips"],
+   remedy:{en:[{text:"Crush dry eggshells into fine powder and mix into planting soil."},{text:"Add a small pinch of wood ash or agricultural lime to topsoil."},{text:"Keep watering steady — uneven watering stops calcium reaching fruit."}],
+    sn:[{text:"Tswa mateko emazai akaoma kuita hupfu usanganise nevhu."},{text:"Isa madota mashoma kana raimi muvhu."},{text:"Diridza nguva dzose zvakafanira kuti mvura isashayike."}],
+    nd:[{text:"Colisisa amagobongo amaqanda omileyo abe yimpuphu, bese uwuhlanganisa lomhlabathi wokutshala."},{text:"Faka umlotha omncane kumbe i-lime yezolimo emhlabathini ongaphezulu."},{text:"Thelela amanzi njalo ngendlela efanayo — ukuthelela okungalingani kuvimbela i-calcium ukufika esithelweni."}]},
+   chemical:"Calcium Nitrate or Gypsum",
+   audio:{en:"This is Calcium Deficiency, causing black rot on the bottom of tomatoes. Crush eggshells into powder for the soil and water consistently without letting soil dry out.",
+    sn:"Chirimwa chiri kushaya calcium, madomasi ari kuwora kuzasi. Tswa mateko emazai muvhu udiridze zvakafanira mazuva ose.",
+    nd:"Isitshalo siswele i-Calcium, okubangela ukubola okumnyama ngaphansi kwamatamatisi. Colisisa amagobongo amaqanda abe yimpuphu emhlabathini, bese uthelela amanzi njalo ngendlela efanayo."}},
+
+  {id:"iron_deficiency",type:"nutrient_deficiency",names:{en:"Iron Deficiency",sn:"Kushomeka KweIron",nd:"Ukusweleka kwe-Iron"},
+   scientific:"Iron (Fe) Deficiency",symptoms:"Youngest top leaves turn pale yellow while veins stay dark green.",
+   keywords:["iron","yellow young leaves","green veins","chlorosis","top leaves yellow"],
+   remedy:{en:[{text:"Add dark leaf compost or rotted manure to lower soil alkalinity."},{text:"Avoid overwatering; soggy soil locks up iron."},{text:"Mulch with decomposed grass or tree leaves."}],
+    sn:[{text:"Isa manyowa emashizha akawora muvhu."},{text:"Usanyanyise mvura yakawanda muvhu."},{text:"Wadza uswa nemashizha akawora pamusoro pevhu."}],
+    nd:[{text:"Faka umquba wamahlamvu amnyama kumbe umquba ovuthiweyo ukwehlisa i-alkalinity yomhlabathi."},{text:"Gwema ukuthelela amanzi amanengi; umhlabathi omanzi kakhulu ubamba i-iron."},{text:"Gubuzela ngotshani obubolileyo kumbe ngamahlamvu emithi."}]},
+   chemical:"Chelated Iron (Fe-EDTA)",
+   audio:{en:"This is Iron Deficiency. New top leaves turn yellow between green veins. Add dark organic compost, mulch with leaves, and avoid overwatering.",
+    sn:"Chirimwa chiri kushaya iron pamashizha matsva epamusoro. Isa manyowa emashizha akawora usanyanyise kudiridza.",
+    nd:"Isitshalo siswele i-Iron. Amahlamvu amatsha aphezulu aphenduka aphuzi phakathi kwemithambo eluhlaza. Faka umquba omnyama, gubuzela ngamahlamvu, bese ugwema ukuthelela amanzi amanengi."}},
+
+  {id:"magnesium_deficiency",type:"nutrient_deficiency",names:{en:"Magnesium Deficiency",sn:"Kushomeka KweMagnesium",nd:"Ukusweleka kwe-Magnesium"},
+   scientific:"Magnesium (Mg) Deficiency",symptoms:"Older leaves turn yellow between green veins; edges may curl upward.",
+   keywords:["magnesium","older leaves green veins","interveinal","curled up"],
+   remedy:{en:[{text:"Mix well-rotted compost and manure tea around the roots."},{text:"Use dolomitic lime if soil is also acidic."},{text:"Keep soil mulched so rain does not wash nutrients out of sandy ground."}],
+    sn:[{text:"Isa manyowa akawora nemvura yemupfudze pamidzi."},{text:"Isa dolomitic lime kana ivhu riine acid."},{text:"Wadza uswa kuti mvura isakukure chikafu muvhu."}],
+    nd:[{text:"Hlanganisa umquba ovuthiweyo kuhle letiye lomquba empandeni."},{text:"Sebenzisa i-dolomitic lime nxa umhlabathi ule-acid."},{text:"Gcina umhlabathi ugutshaniwe ukuze imvula ingagezi izakhamzimba emhlabathini oyisihlabathi."}]},
+   chemical:"Epsom Salt (Magnesium Sulphate) or Dolomitic Lime",
+   audio:{en:"This is Magnesium Deficiency. Older leaves turn yellow between green veins. Feed with compost and manure tea, and mulch sandy soil to hold nutrients.",
+    sn:"Chirimwa chiri kushaya magnesium pamashizha akwegura. Isa manyowa akawora nemvura yemupfudze uwadze uswa.",
+    nd:"Isitshalo siswele i-Magnesium. Amahlamvu amadala aphenduka aphuzi phakathi kwemithambo eluhlaza. Nikeza ngomquba letiye lomquba, bese ugubuzela umhlabathi oyisihlabathi ngotshani ukuze ugcine izakhamzimba."}},
+
+  {id:"boron_deficiency",type:"nutrient_deficiency",names:{en:"Boron Deficiency",sn:"Kushomeka KweBoron",nd:"Ukusweleka kwe-Boron"},
+   scientific:"Boron (B) Deficiency",symptoms:"Growing tip dies or curls brittle; hollow brown stem inside cabbage or tomato.",
+   keywords:["boron","hollow stem","brittle leaves","growing tip dies","cracked fruit"],
+   remedy:{en:[{text:"Mix rich garden compost into the root zone."},{text:"Keep soil evenly moist during dry spells so roots absorb boron."},{text:"Add organic mulch to prevent soil baking hard."}],
+    sn:[{text:"Sanganisa manyowa akawora zvakanaka muvhu riri pamidzi."},{text:"Diridza zvakafanira munguva yekupisa."},{text:"Isa uswa pamusoro pevhu kuti risawome."}],
+    nd:[{text:"Hlanganisa umquba ogcwele izakhamzimba endaweni yempande."},{text:"Gcina umhlabathi umanzi ngokulinganayo ngesikhathi sesomiso ukuze izimpande zimunce i-boron."},{text:"Faka umquba wemvelo ukuze umhlabathi ungomi ube lukhuni."}]},
+   chemical:"Borax or Solubor (use very tiny measured dose)",
+   audio:{en:"This is Boron Deficiency. Growing tips turn brittle or stems turn hollow. Add rich compost, keep soil evenly watered, and mulch well.",
+    sn:"Chirimwa chiri kushaya boron. Sanganisa manyowa akawora muvhu, udiridze zvakafanira uise uswa.",
+    nd:"Isitshalo siswele i-Boron. Isihloko esikhulayo siyafa kumbe siyagoqa, iziqu ziba zingenalutho ngaphakathi. Faka umquba ogcwele izakhamzimba, gcina umhlabathi umanzi, bese ugubuzela kuhle."}},
+
+  {id:"zinc_deficiency",type:"nutrient_deficiency",names:{en:"Zinc Deficiency",sn:"Kushomeka KweZinc",nd:"Ukusweleka kwe-Zinc"},
+   scientific:"Zinc (Zn) Deficiency",symptoms:"New leaves are small, narrow, and pale with yellow stripes between veins; shortened internodes.",
+   keywords:["zinc","small leaves","narrow leaves","yellow stripes","little leaf"],
+   remedy:{en:[{text:"Apply well-rotted manure or compost to improve zinc availability."},{text:"Mix a small amount of wood ash with topsoil (do not over-apply)."},{text:"Avoid waterlogging; waterlogged soils reduce zinc uptake."}],
+    sn:[{text:"Isa mupfudze wakawora kana manyowa kuvandudza zinc muvhu."},{text:"Sanganisa madota mashoma nevhu repamusoro (usaise zvakawanda)."},{text:"Usanyanyise mvura inomira; ivhu rakanyorova rinoderedza zinc."}],
+    nd:[{text:"Faka umquba ovuthiweyo kuhle kumbe umquba ukuthuthukisa ukutholakala kwe-zinc."},{text:"Hlanganisa umlotha omncane lomhlabathi ongaphezulu (ungafaki omningi)."},{text:"Gwema amanzi amanengi; umhlabathi omanzi kakhulu unciphisa ukumuncwa kwe-zinc."}]},
+   chemical:"Zinc Sulphate (ZnSO4)",
+   audio:{en:"This is Zinc Deficiency. New leaves are small and narrow with yellow stripes. Add well-rotted compost, a little wood ash, and avoid waterlogging.",
+    sn:"Chirimwa chiri kushaya zinc, mashizha matsva madiki ane mitsetse yero. Isa manyowa akawora nemadota mashoma.",
+    nd:"Isitshalo siswele i-Zinc. Amahlamvu amatsha mancane, mncane futhi ampunga, anemithebe ephuzi phakathi kwemithambo. Faka umquba ovuthiweyo, umlotha omncane, bese ugwema amanzi amanengi."}},
+
+  {id:"sulphur_deficiency",type:"nutrient_deficiency",names:{en:"Sulphur Deficiency",sn:"Kushomeka KweSulphur",nd:"Ukusweleka kwe-Sulphur"},
+   scientific:"Sulphur (S) Deficiency",symptoms:"Young leaves turn uniform pale yellow (unlike nitrogen which starts on older leaves); stems thin.",
+   keywords:["sulphur","sulfur","young leaves yellow","pale yellow top","thin stems"],
+   remedy:{en:[{text:"Add compost or manure rich in organic matter to release sulphur slowly."},{text:"Lightly dust wood ash to supply minor sulphur."},{text:"Water consistently; dry soil slows sulphur breakdown."}],
+    sn:[{text:"Isa manyowa kana mupfudze une zvinhu zvipenyu kuti sulphur isununguke."},{text:"Mwaya madota mashoma kupa sulphur shoma."},{text:"Diridza nguva dzose; ivhu rakaoma rinonotsa kuputsa sulphur."}],
+    nd:[{text:"Faka umquba kumbe umquba wenkomo ogcwele izinto eziphilayo ukuze i-sulphur ikhululeke kancane."},{text:"Thela umlotha omncane ukuze unikeze i-sulphur encane."},{text:"Thelela amanzi njalo; umhlabathi owomileyo wehlisa ukubola kwe-sulphur."}]},
+   chemical:"Single Super Phosphate (contains sulphur) or Gypsum",
+   audio:{en:"This is Sulphur Deficiency. Young leaves turn pale yellow and stems are thin. Add compost or manure and a little wood ash, and keep watering consistently.",
+    sn:"Chirimwa chiri kushaya sulphur, mashizha matsva akaita yero. Isa manyowa nemadota mashoma udiridze nguva dzose.",
+    nd:"Isitshalo siswele i-Sulphur. Amahlamvu amatsha aphenduka aphuzi ngokupheleleyo, iziqu ziba mncane. Faka umquba lomlotha omncane, bese uthelela amanzi njalo."}},
+
+  {id:"molybdenum_deficiency",type:"nutrient_deficiency",names:{en:"Molybdenum Deficiency",sn:"Kushomeka KweMolybdenum",nd:"Ukusweleka kwe-Molybdenum"},
+   scientific:"Molybdenum (Mo) Deficiency",symptoms:"Older leaves yellow like nitrogen deficiency; leaf margins may curl and burn; poor pod set in beans.",
+   keywords:["molybdenum","yellow leaves like nitrogen","curled margins","poor pod set","beans"],
+   remedy:{en:[{text:"Apply agricultural lime to raise soil pH (molybdenum is more available at pH 6-7)."},{text:"Mix well-rotted compost into the topsoil."},{text:"Keep soil evenly moist; avoid drought stress."}],
+    sn:[{text:"Isa raimi rekurima kukwidza pH yevhu (molybdenum inowanikwa pa pH 6-7)."},{text:"Sanganisa manyowa akawora muvhu repamusoro."},{text:"Diridza zvakafanira usarega ivhu raoma."}],
+    nd:[{text:"Faka i-lime yezolimo ukukhulisa i-pH yomhlabathi (i-molybdenum itholakala ku-pH 6-7)."},{text:"Hlanganisa umquba ovuthiweyo emhlabathini ongaphezulu."},{text:"Gcina umhlabathi umanzi; gwema isomiso."}]},
+   chemical:"Sodium Molybdate (tiny dose) or Agricultural Lime",
+   audio:{en:"This is Molybdenum Deficiency. Leaves yellow like nitrogen but liming the soil helps. Apply agricultural lime, mix compost, and keep the soil evenly moist.",
+    sn:"Chirimwa chiri kushaya molybdenum. Mashizha anoita yero senitrogen asi raimi rinobatsira. Isa raimi nemanyowa udiridze zvakafanira.",
+    nd:"Isitshalo siswele i-Molybdenum. Amahlamvu aphuzi njenge-Nitrogen kodwa i-lime iyasiza. Faka i-lime lomquba uthelele amanzi."}},
+
+  {id:"waterlogged_soil",type:"soil_problem",names:{en:"Waterlogged Soil",sn:"Ivhu Rine Mvura Yakawanda",nd:"Umhlabathi olamanzi amanengi"},
+   scientific:"Poor Drainage / Root Hypoxia",symptoms:"Standing water, sour smell, yellow drooping leaves, dark rotting roots.",
+   keywords:["waterlogged","flooded","too much water","muddy","standing water","root rot"],
+   remedy:{en:[{text:"Dig shallow drainage trenches beside beds to lead extra water away."},{text:"Build raised planting ridges and mix in coarse compost."},{text:"Stop watering until topsoil dries out to finger depth."}],
+    sn:[{text:"Chera migero midiki padivi pemibhedha kuti mvura ibude."},{text:"Gadzira mahombekombe akakwidzwa uise manyowa akawora."},{text:"Mira kudiridza kusvika ivhu repamusoro rawoma."}],
+    nd:[{text:"Gubha imisele emincane eceleni kwemibhede ukuze amanzi aphume."},{text:"Yakha imigqa yokutshala ephakanyisiweyo, bese uhlanganisa umquba."},{text:"Yekela ukuthelela amanzi kuze kome umhlabathi ongaphezulu."}]},
+   chemical:"No chemical — dig drainage channels & plant on ridges",
+   audio:{en:"The soil is waterlogged and roots cannot breathe. Stop watering, dig small drainage channels beside your beds, and plant crops on raised ridges with compost.",
+    sn:"Ivhu rine mvura yakawandisa uye midzi iri kuwora. Chera migero yekubvisa mvura, simudza mibhedha, umire kudiridza.",
+    nd:"Umhlabathi ulamanzi amanengi kakhulu, izimpande azikwazi ukuphefumula. Yekela ukuthelela amanzi, gubha imisele emincane eceleni, bese utshala izitshalo emigqeni ephakanyisiweyo lomquba."}},
+
+  {id:"dry_cracked_soil",type:"soil_problem",names:{en:"Dry Cracked Soil",sn:"Ivhu Rakaoma Rakatsemuka",nd:"Umhlabathi owomileyo odabukileyo"},
+   scientific:"Severe Moisture Deficit / Crusting",symptoms:"Hard baked soil with deep cracks; wilted plants with dry leaf edges.",
+   keywords:["dry soil","cracked soil","hardpan","drought","baked","rakaoma"],
+   remedy:{en:[{text:"Water slowly at dawn or dusk so water soaks deep instead of running off."},{text:"Cover bare soil with a thick layer of dry grass or maize stover mulch."},{text:"Dig compost into planting basins (Pfumvudza style) to hold moisture."}],
+    sn:[{text:"Diridza zvishoma nezvishoma mangwanani kana manheru kuti mvura inyure."},{text:"Fuka ivhu neuswa hwakaoma kana mashanga akachekwa (Pfumvudza)."},{text:"Isa manyowa mumakomba ekudyara kuti achengete hunyoro."}],
+    nd:[{text:"Thelela amanzi kancane ekuseni kumbe ntambama ukuze angene phansi."},{text:"Vala umhlabathi ngotshani obomileyo kumbe amahlanga (Intwasa)."},{text:"Faka umquba emagodini okuhlanyela ukugcina amanzi."}]},
+   chemical:"No chemical — mulch heavily & use Pfumvudza/Intwasa basins",
+   audio:{en:"The soil is too dry and cracked. Water slowly in the morning or evening, cover all bare soil with thick dry grass mulch, and add compost in planting basins.",
+    sn:"Ivhu rakaoma uye rakatsemuka. Diridza zvishoma nezvishoma manheru, ufuke ivhu neuswa hwakaoma semuPfumvudza.",
+    nd:"Umhlabathi womile wadabuka. Thelela amanzi kancane ekuseni kumbe ntambama, vala wonke umhlabathi ngotshani obomileyo obukhulu, bese ufaka umquba emagodini okuhlanyela."}},
+
+  {id:"acidic_soil",type:"soil_problem",names:{en:"Acidic Soil",sn:"Ivhu Rine Acid Yakawanda",nd:"Umhlabathi ole-acid enengi"},
+   scientific:"Low Soil pH (< 5.5)",symptoms:"Stunted yellow/purple maize even with fertilizer; mosses or sour smell in old fields.",
+   keywords:["acidic soil","sour soil","low ph","fertilizer not working","lime needed"],
+   remedy:{en:[{text:"Spread wood ash across the bed and dig it into the topsoil."},{text:"Mix plenty of rotted cattle manure or compost into the field."},{text:"Apply agricultural lime before planting next season."}],
+    sn:[{text:"Mwaya madota akawanda pamusoro pevhu uwavhenganise nevhu."},{text:"Isa mupfudze wemombe wakawora kana manyowa muvhu."},{text:"Isa agricultural lime usati wadyara mwaka unotevera."}],
+    nd:[{text:"Thela umlotha emhlabathini uwuhlanganise lomhlabathi ongaphezulu."},{text:"Hlanganisa umquba wenkomo ovuthiweyo kumbe umquba emhlabathini."},{text:"Faka i-agricultural lime ungakahlanyeli isizini elandelayo."}]},
+   chemical:"Agricultural Lime (Calcitic or Dolomitic Lime)",
+   audio:{en:"This soil may be acidic, stopping crops from using fertilizer. Mix wood ash and plenty of cattle manure into the soil now, and apply agricultural lime before next planting.",
+    sn:"Ivhu rine acid yakawanda. Sanganisa madota nemupfudze wemombe muvhu, uye isa raimi usati wadyara.",
+    nd:"Umhlabathi kungenzeka ule-acid, okuvimbela izitshalo ukusebenzisa umanyolo. Hlanganisa umlotha lomquba wenkomo emhlabathini manje, bese ufaka i-agricultural lime ngaphambi kokutshala okulandelayo."}},
+
+  {id:"sandy_poor_soil",type:"soil_problem",names:{en:"Sandy Poor Soil",sn:"Ivhu Rejecha Risina Chikafu",nd:"Umhlabathi olitshebetshebe ongenalutho"},
+   scientific:"Low Organic Matter / Coarse Sand",symptoms:"Pale loose sandy ground that dries fast and produces weak small plants.",
+   keywords:["sandy soil","sand","poor soil","weak plants","loose sand","jecha"],
+   remedy:{en:[{text:"Dig generous cattle manure, anthill soil, or compost into planting rows."},{text:"Keep heavy grass mulch on top to build humus and hold water."},{text:"Feed crops small doses of manure tea every 2 weeks."}],
+    sn:[{text:"Isa mupfudze wemombe wakawanda kana ivhu rechuru mumitsara yekudyara."},{text:"Fuka ivhu neuswa hwakawanda kuti rirambe riine hunyoro."},{text:"Diridza mvura yemupfudze masvondo maviri oga oga."}],
+    nd:[{text:"Faka umquba wenkomo omnengi kumbe umhlabathi wesiduli emigqeni yokuhlanyela."},{text:"Gcina utshani obukhulu phezulu ukuze kwakheke i-humus futhi ugcine amanzi."},{text:"Nikeza izitshalo imithamo emincane yetiye lomquba nsuku zonke ezi-2."}]},
+   chemical:"Compound D + Humic Compost Mix",
+   audio:{en:"This is sandy poor soil that loses water and food fast. Dig in plenty of cattle manure, termite-mound clay soil if available, and cover with thick grass mulch.",
+    sn:"Iri ivhu rejecha risina chikafu. Isa mupfudze wemombe wakawanda, ivhu rechuru, uye uswa hwakawanda pamusoro.",
+    nd:"Lo ngumhlabathi olitshebetshebe ongenalutho olahlekelwa ngamanzi lomquba ngokushesha. Faka umquba wenkomo omnengi, umhlabathi wesiduli uma ukhona, bese ugubuzela ngotshani obukhulu."}},
+
+  {id:"salty_soil",type:"soil_problem",names:{en:"Salty Soil",sn:"Ivhu Rine Munyu Wakawanda",nd:"Umhlabathi olesawudo elinengi"},
+   scientific:"Soil Salinity / EC Excess",symptoms:"White salt crust on dry soil surface; burnt leaf tips and poor seed germination.",
+   keywords:["salty soil","saline","white crust","salt","burnt tips","munyu"],
+   remedy:{en:[{text:"Flood beds deeply with clean fresh water to flush salt downward."},{text:"Mix large amounts of compost and manure to buffer salt."},{text:"Mulch soil so water does not evaporate and pull more salt up."}],
+    sn:[{text:"Diridza nemvura yakachena yakawanda kuti munyu uende pasi pevhu."},{text:"Sanganisa manyowa akawanda nemupfudze muvhu."},{text:"Fuka ivhu neuswa kuti zuva risakweve munyu kumusoro."}],
+    nd:[{text:"Thelela imibhede ngamanzi amanengi ahlanzekileyo ukuze usawudo wehle phansi."},{text:"Hlanganisa umquba omnengi lomquba wenkomo ukubhafa usawudo."},{text:"Gubuzela umhlabathi ngotshani ukuze amanzi angahwamuki futhi akhuphule usawudo."}]},
+   chemical:"Agricultural Gypsum + Deep Leaching",
+   audio:{en:"This is salty soil with a white crust. Flush beds deeply with clean water if drainage is good, dig in lots of compost, and mulch heavily to stop salt rising.",
+    sn:"Ivhu rine munyu wakawanda. Gezesa ivhu nemvura yakachena yakawanda, uise manyowa akawanda neuswa pamusoro.",
+    nd:"Lo ngumhlabathi olesawudo elinengi elinomgqumo omhlophe. Geza imibhede ngamanzi ahlanzekileyo uma ukudonsa kwamanzi kuhle, faka umquba omnengi, bese ugubuzela kakhulu ukuze usawudo ungekhuphuki."}}
+];
+
+/* ---------- CROPS (unchanged) ---------- */
+const CROPS = [
+  {id:"cab",icon:"🥬",names:{en:"Cabbage",sn:"Kabichi",nd:"Ikhabishi"},
+   tips:{en:{p:"Plant seedlings 40-50 cm apart in soil with manure. Best in the cool season.",c:"Water every 2-3 days. Check under leaves for aphids and caterpillars. Spray soapy water.",h:"Harvest when the head is firm, 2-3 months after planting."},
+    sn:{p:"Dyara miche 40-50 cm kubva kune imwe muvhu rine ndove. Zvakanaka munguva inotonhora.",c:"Diridza mazuva ose 2-3. Tarisa pasi pemashizha kune nhunzi nemhunu. Pfapfaidza mvura ine sipo.",h:"Kohwa musoro wakaoma, mwedzi 2-3 mushure mekudyara."},
+    nd:{p:"Tshala izithombo ezingu-40-50 cm emhlabathini onomquba. Kuhle ngesikhathi esibandayo.",c:"Nisela insuku zonke ezi-2-3. Hlola ngaphansi kwamacembe izinambuzane lezikhonyane. Fafaza amanzi ansipho.",h:"Vuna ikhanda lapho selilukhuni, ezinyangeni ezi-2-3 emva kokutshala."}}},
+  {id:"sp",icon:"🍠",names:{en:"Sweet potato",sn:"Mbambaira",nd:"Ubhatata"},
+   tips:{en:{p:"Plant vine cuttings on ridges 30 cm apart in the warm season.",c:"Weed early. Water lightly because too much water rots roots. Watch for weevils.",h:"Harvest after 3-5 months when leaves turn yellow. Dig gently."},
+    sn:{p:"Dyara zvimedu zvemiriwo pamapfuku 30 cm kubva kune imwe munguva inodziya.",c:"Dambura sora nekukasira. Diridza zvishoma nokuti mvura yakawandisa inovirisa midzi. Chenjerera zvipfukuto.",h:"Kohwa mushure memwedzi 3-5 mashizha kana acheneruka. Gwisa zvinyoronyoro."},
+    nd:{p:"Tshala izingatshana zomhlanga emagcutshweni angu-30 cm ngesikhathi esifudumeleyo.",c:"Hlakula ngesikhathi. Nisela kancane ngoba amanzi amanengi abola impande. Qaphela izibungu.",h:"Vuna emva kwezinyanga ezi-3-5 lapho amacembe ephuzi. Humbula ngobumnene."}}},
+  {id:"po",icon:"🥔",names:{en:"Potato",sn:"Mbatatisi",nd:"Amazambane"},
+   tips:{en:{p:"Plant sprouted seed potatoes 30 cm apart, 10 cm deep. Add soil around plants as they grow.",c:"Water regularly. Rotate crops yearly to avoid blight (dark spots on leaves).",h:"Harvest when leaves die back, 3-4 months. Dry in shade before storing."},
+    sn:{p:"Dyara mbatatisi dzakamera 30 cm kubva kune imwe, 10 cm kudzika. Wedzera ivhu pamiti ichikura.",c:"Diridza nguva dzose. Chinja munda gore negore kudzivirira blight (mavara matema pamashizha).",h:"Kohwa kana mashizha atanga kuoma, mwedzi 3-4. Omesa mumumvuri usati wachengeta."},
+    nd:{p:"Tshala amazambane anamahlumela ngo-30 cm, ukujula kwe-10 cm. Engeza inhlabathi ezitshalweni zikhula.",c:"Nisela njalo. Phendula insimu ngomnyaka ukugwema i-blight (amabala amnyama emacembeni).",h:"Vuna lapho amacembe eyoma, ezinyangeni ezi-3-4. Omisa emthunzini ungakagcini."}}},
+  {id:"be",icon:"🫘",names:{en:"Beans",sn:"Bhinzi",nd:"Ubhontshisi"},
+   tips:{en:{p:"Sow seeds 5 cm deep, 10 cm apart. Do not plant in waterlogged soil.",c:"Do not wet the leaves. Remove aphids by hand. Remove leaves with red-brown spots (rust).",h:"Green pods in 2 months. Dry beans in 3-4 months when pods are dry."},
+    sn:{p:"Dyara mbeu 5 cm kudzika, 10 cm kubva kune imwe. Usadyara muvhu rine mvura yakawandisa.",c:"Usanyorera mashizha. Bvisa nhunzi nemaoko. Bvisa mashizha ane mavara etsvuku (rust).",h:"Mapodhi manyoro mwedzi 2. Bhinzi dzakaoma mwedzi 3-4 mapodhi kana aoma."},
+    nd:{p:"Tshala inhlanyelo ezijule ngo-5 cm, ngo-10 cm ukwehlukana. Ungatshali emhlabathini ogcwele amanzi.",c:"Ungantshantshisi amacembe. Susa izinambuzane ngezandla. Susa amacembe anamabala abomvu (i-rust).",h:"Amaphodi aluhlaza ezinyangeni ezi-2. Ubhontshisi owomileyo ezinyangeni ezi-3-4 lapho amaphodi eyomile."}}},
+  {id:"wm",icon:"🍉",names:{en:"Watermelon",sn:"Tsvaira",nd:"Ikhabe"},
+   tips:{en:{p:"Plant in warm sandy soil, 1-2 m apart, in full sun.",c:"Water deeply but not often. Stop watering 1 week before harvest for sweeter fruit.",h:"Ready in 3-4 months when the tendril near the fruit dries and the underside turns yellow."},
+    sn:{p:"Dyara muvhu rinodziya rine jecha, 1-2 m kubva kune imwe, pazuva rizere.",c:"Diridza zvakadzika asi kashoma. Rega kudiridza vhiki rimwe usati wakohwa kuti rive manyuchi.",h:"Rinogadzirira mwedzi 3-4 kana tendril padhuze nechibereko yaoma uye pasi pacho paita yero."},
+    nd:{p:"Tshala emhlabathini ofudumeleyo onetshebetshebe, ngo-1-2 m, elangeni eliphelele.",c:"Nisela kakhulu kodwa kungavami. Yekela ukunisela iviki ngaphambi kokuvuna ukuze libe mnandi.",h:"Livuthwa ezinyangeni ezi-3-4 lapho intambo eduze lesithelo iyoma lengaphansi iphuzi."}}},
+  {id:"mz",icon:"🌽",names:{en:"Maize",sn:"Chibage",nd:"Umumbu"},
+   tips:{en:{p:"Plant 2 seeds per hole, 25 cm apart, rows 90 cm apart, with the first good rains.",c:"Top-dress with fertiliser or manure at 4-6 weeks. Check for fall armyworm (holes, sawdust-like droppings).",h:"Harvest when cobs are dry and husks brown, 4-5 months. Dry well before milling into maize meal."},
+    sn:{p:"Dyara mbeu 2 muchirindi chimwe, 25 cm, mitsara 90 cm, mvura yekutanga painonaya zvakanaka.",c:"Isa fetiraiza kana ndove pavhiki 4-6. Tarisa fall armyworm (maburi nehuruva).",h:"Kohwa kana zvikoro zvaoma zvaita brown, mwedzi 4-5. Omesa zvakanaka usati wagaya hupfu."},
+    nd:{p:"Tshala inhlanyelo ezi-2 emgodini munye, ngo-25 cm, imizila ngo-90 cm, ngemvula yokuqala enhle.",c:"Faka amafutha kumbe umquba ngeviki lesi-4-6. Hlola i-fall armyworm (imigodi lobumdaka).",h:"Vuna lapho izikhwebu zomile zibe brown, ezinyangeni ezi-4-5. Omisa kuhle ungakayigaya ibe yimpuphu."}}},
+  {id:"rp",icon:"🥦",names:{en:"Rape",sn:"Rape",nd:"Irepi"},
+   tips:{en:{p:"Sow seeds in rows 30 cm apart, or transplant seedlings after 4 weeks.",c:"Water daily in dry weather. Pick caterpillars and aphids by hand. Spray soapy water.",h:"Pick outer leaves from 6 weeks. The plant keeps growing for months."},
+    sn:{p:"Dyara mbeu mumitsara 30 cm, kana tamiridza miche mushure mevhiki 4.",c:"Diridza zuva nezuva kana kwakaoma. Teura mhunu nenhunzi nemaoko. Pfapfaidza mvura ine sipo.",h:"Teura mashizha ekunze kubva pavhiki 6. Muriwo unoramba uchikura mwedzi yakawanda."},
+    nd:{p:"Tshala inhlanyelo emizileni engu-30 cm, kumbe uhambise izithombo emva kwamaviki amane.",c:"Nisela insuku zonke ngesomiso. Khetha izikhonyane lezinambuzane ngezandla. Fafaza amanzi ansipho.",h:"Khetha amacembe angaphandle kusukela ngeviki lesi-6. Isitshalo siqhubeka sikhula izinyanga ezinengi."}}},
+  {id:"on",icon:"🧅",names:{en:"Onion",sn:"Hanyanisi",nd:"Amahanyanisi"},
+   tips:{en:{p:"Transplant seedlings 10 cm apart, only 2 cm deep. Needs well-drained soil.",c:"Keep weed-free. Water less when bulbs swell. Watch for thrips and purple blotch.",h:"Harvest when tops fall over and yellow, 4-5 months. Dry in shade for 2 weeks."},
+    sn:{p:"Tamiridza miche 10 cm kubva kune imwe, 2 cm chete kudzika. Inoda ivhu rinoyerera mvura.",c:"Dzivirira sora. Deredza mvura kana hanyanisi dzichikura. Chenjerera thrips ne purple blotch.",h:"Kohwa kana mashizha awira acheneruka, mwedzi 4-5. Omesa mumumvuri vhiki 2."},
+    nd:{p:"Hambisa izithombo ngo-10 cm, kujule ngo-2 cm kuphela. Kudinga inhlabathi edonsa amanzi.",c:"Hlala ungenakhula. Nciphisa amanzi lapho amahanyanisi ekhula. Qaphela i-thrips le-purple blotch.",h:"Vuna lapho amacembe ewa ephuzi, ezinyangeni ezi-4-5. Omisa emthunzini amaviki ama-2."}}},
+  {id:"to",icon:"🍅",names:{en:"Tomato",sn:"Madomasi",nd:"Utamatisi"},
+   tips:{en:{p:"Transplant seedlings 50 cm apart and stake them. Plant deep up to the first leaves.",c:"Water at the base, not on leaves. Remove side shoots. Black bottoms on fruit mean low calcium or uneven watering.",h:"Pick when fully red, 2-3 months after transplanting."},
+    sn:{p:"Tamiridza miche 50 cm kubva kune imwe uye utsigire nematanda. Dyara kudzika kusvika pamashizha ekutanga.",c:"Diridza pasi pemuti, kwete pamashizha. Bvisa matavi epadivi. Pasi pechibereko pakadema zvinoreva calcium shoma kana kudiridza kusina kuenzana.",h:"Teura kana chibereko chatsvuka zvakazara, mwedzi 2-3 mushure mekutamiridza."},
+    nd:{p:"Hambisa izithombo ngo-50 cm uzisekele ngezigodi. Tshala kujule kuze kufike emacembeni okuqala.",c:"Nisela esiqwini, hatshi emacembeni. Susa amahlumela asemaceleni. Ukuba mnyama ngaphansi kwesithelo kuchaza ikhalisiyamu encane kumbe ukunisela okungalingani.",h:"Khetha lapho isithelo sibomvu kuphela, ezinyangeni ezi-2-3 emva kokuhambisa."}}}
+];
+
+/* ---------- SHOPS (unchanged) ---------- */
+const SHOPS = [
+  {id:"h1",name:"ZimFarm Agro Inputs",town:"Harare",phone:"+263242751200",address:"42 Mbuya Nehanda St, Harare",products:["Maize Seed","Copper Oxychloride","Agricultural Lime","Compound D","Sprayers"]},
+  {id:"h2",name:"Mbare Farmers Supply Hub",town:"Harare",phone:"+263242780415",address:"Near Mbare Musika, Harare",products:["Vegetable Seeds","Neem Oil","Malathion","Ammonium Nitrate","Knapsack Sprayers"]},
+  {id:"c1",name:"Makoni Agro Vet Centre",town:"Chitungwiza",phone:"+263772410890",address:"Makoni Shopping Centre, Chitungwiza",products:["Tomato Seed","Mancozeb","Calcium Nitrate","Compost Booster","Watering Cans"]},
+  {id:"c2",name:"Seke Green Harvest Supplies",town:"Chitungwiza",phone:"+263712650311",address:"Unit N Commercial Stand, Chitungwiza",products:["Cabbage Seed","Lambda-cyhalothrin","Gypsum","Epsom Salt","Foliar Feed"]},
+  {id:"b1",name:"Matabeleland Agro Dealers",town:"Bulawayo",phone:"+263292678120",address:"88 Fife St, Bulawayo",products:["Sorghum Seed","Imidacloprid","Agricultural Lime","Bifenthrin","Drip Kits"]},
+  {id:"b2",name:"Renkini Farm & Garden",town:"Bulawayo",phone:"+263773812944",address:"6th Ave Extension, Bulawayo",products:["Cowpea Seed","Abamectin","Compound D","Borax","Shade Netting"]},
+  {id:"m1",name:"Manicaland Growers Depot",town:"Mutare",phone:"+263202064310",address:"15 Herbert Chitepo St, Mutare",products:["Bean Seed","Mancozeb","Copper Fungicide","Lime","Pruning Shears"]},
+  {id:"m2",name:"Sakubva Agro Inputs",town:"Mutare",phone:"+263774209871",address:"Sakubva Market Road, Mutare",products:["Maize Seed","Emamectin Benzoate","Sulphur Dust","Potassium Sulphate","Mulch Film"]},
+  {id:"g1",name:"Midlands Seed & Chemical",town:"Gweru",phone:"+263542225480",address:"34 Robert Mugabe Way, Gweru",products:["Maize Seed","Carbaryl","Single Super Phosphate","Chelated Iron","Sprayers"]},
+  {id:"g2",name:"Mkoba Farm Mart",town:"Gweru",phone:"+263775930112",address:"Mkoba 6 Shopping Centre, Gweru",products:["Rape Seed","Dimethoate","Muriate of Potash","Lime","Compost Starter"]},
+  {id:"s1",name:"Great Zimbabwe Agro Supply",town:"Masvingo",phone:"+263392263890",address:"19 Hughes St, Masvingo",products:["Pearl Millet Seed","Emamectin Benzoate","Gypsum","Urea","Knapsack Sprayers"]},
+  {id:"s2",name:"Mucheke Farmers Co-op",town:"Masvingo",phone:"+263776114205",address:"Mucheke Rank Area, Masvingo",products:["Groundnut Seed","Thiram","Boric Acid","Organic Manure Pellets","Hoes"]}
+];
+
+/* ---------- STATE ---------- */
+let lang = "en", activeTab = "diagnose", filterType = "all", searchQ = "";
+let recorder = null, recChunks = [], recTargetKey = null;
+let currentAudio = null, currentUtterance = null, speakingId = null;
+
+/* ---------- STORAGE ---------- */
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function saveK(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function getLang(){return localStorage.getItem(STORAGE.lang)||"en"}
+function setLang(l){lang=l;try{localStorage.setItem(STORAGE.lang,l)}catch(e){}}
+
+/* ---------- HELPERS ---------- */
+const T = k => (UI[lang]||UI.en)[k] || (UI.en[k]) || k;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function pname(p){return esc(p.names[lang]||p.names.en)}
+
+/* ---------- TTS ---------- */
+const TTS_LANG = {en:"en-ZW", sn:"sn-ZW", nd:"nd-ZW"};
+function speak(text, id){
+  if(!('speechSynthesis' in window)){alert(T('tts_warn'));return}
+  stopSpeak();
+  speakingId = id || null;
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\[NDEBELE_TO_BE_VALIDATED\]/g,'').trim());
+  u.lang = TTS_LANG[lang] || "en";
+  u.rate = 0.9; u.pitch = 1;
+  u.onend = () => { speakingId = null; render(); };
+  u.onerror = () => { speakingId = null; render(); };
+  currentUtterance = u;
+  window.speechSynthesis.speak(u);
+  render();
+}
+function stopSpeak(){
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  speakingId = null;
+}
+function speakProblem(id){
+  if(speakingId === "p:"+id){ stopSpeak(); render(); return; }
+  const p = PROBLEMS.find(x=>x.id===id); if(!p) return;
+  speak(p.audio[lang] || p.audio.en, "p:"+id);
+}
+function speakCrop(id){
+  if(speakingId === "c:"+id){ stopSpeak(); render(); return; }
+  const c = CROPS.find(x=>x.id===id); if(!c) return;
+  const tips = c.tips[lang] || c.tips.en;
+  const text = `${T("planting")}. ${tips.p} ${T("care")}. ${tips.c} ${T("harvest")}. ${tips.h}`;
+  speak(text, "c:"+id);
+}
+function speakShop(id){
+  if(speakingId === "s:"+id){ stopSpeak(); render(); return; }
+  const s = SHOPS.find(x=>x.id===id); if(!s) return;
+  const text = `${s.name}. ${s.town}. ${s.address}. ${s.products.join(", ")}. Phone ${s.phone}.`;
+  speak(text, "s:"+id);
+}
+
+/* ---------- RECORDING (all targets: problems, crops, shops) ---------- */
+function recKey(type,id){return type+":"+id}
+function startRecording(type, id){
+  if(!navigator.mediaDevices || !window.MediaRecorder){ alert(T('rec_err')); return }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    recChunks = []; recTargetKey = recKey(type,id);
+    const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
+    recorder = new MediaRecorder(stream, {mimeType: mime});
+    recorder.ondataavailable = e => { if(e.data.size>0) recChunks.push(e.data) };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t=>t.stop());
+      const blob = new Blob(recChunks, {type: recorder.mimeType});
+      const reader = new FileReader();
+      reader.onload = () => {
+        const all = load(STORAGE.rec, {});
+        all[recTargetKey] = reader.result;
+        saveK(STORAGE.rec, all);
+        recorder = null; recTargetKey = null;
+        render(); alert(T('rec_saved'));
+      };
+      reader.readAsDataURL(blob);
+    };
+    recorder.start(); render();
+  }).catch(()=>alert(T('rec_err')));
+}
+function stopRecording(){ if(recorder && recorder.state==="recording") recorder.stop(); }
+function playRecording(type, id){
+  const all = load(STORAGE.rec, {}); const k = recKey(type,id);
+  if(!all[k]) return;
+  if(currentAudio){currentAudio.pause();currentAudio=null}
+  currentAudio = new Audio(all[k]); currentAudio.play();
+}
+function deleteRecording(type, id){
+  const all = load(STORAGE.rec, {}); delete all[recKey(type,id)];
+  saveK(STORAGE.rec, all); render();
+}
+function recBlock(type, id, recLabel){
+  const all = load(STORAGE.rec, {}); const k = recKey(type,id);
+  const hasRec = !!all[k];
+  const isRec = recorder && recorder.state==="recording" && recTargetKey===k;
+  let h = `<div class="rec-row">`;
+  h += isRec
+    ? `<button class="btn-alt btn-rec recording" onclick="stopRecording()">${esc(T("stopRec"))}</button>`
+    : `<button class="btn-alt btn-rec" onclick="startRecording('${type}','${id}')">${esc(recLabel)}</button>`;
+  if(hasRec){
+    h += `<button class="btn-alt" onclick="playRecording('${type}','${id}')">${esc(T("playRec"))}</button>`;
+    h += `<button class="btn-alt btn-danger" onclick="deleteRecording('${type}','${id}')">${esc(T("deleteRec"))}</button>`;
+  }
+  h += `</div>`;
+  return h;
+}
+
+/* ---------- CSV ---------- */
+function csvCell(s){return '"'+String(s).replace(/"/g,'""')+'"'}
+function saveFile(name, txt){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),100);
+}
+function exportCSV(sheets){
+  let out = 'key,English,Shona,Ndebele\n', i = 2;
+  const allKeys = {};
+  for(const k in UI.en) allKeys["ui."+k] = [UI.en[k], UI.sn[k]||UI.en[k], UI.nd[k]||UI.en[k]];
+  PROBLEMS.forEach(p=>{
+    allKeys["prob."+p.id+".name"] = [p.names.en, p.names.sn, p.names.nd];
+    allKeys["prob."+p.id+".symptoms"] = [p.symptoms, p.symptoms, p.symptoms];
+    allKeys["prob."+p.id+".chemical"] = [p.chemical, p.chemical, p.chemical];
+    allKeys["prob."+p.id+".remedy"] = [p.remedy.en.map(s=>s.text).join(" | "), p.remedy.sn.map(s=>s.text).join(" | "), p.remedy.nd.map(s=>s.text).join(" | ")];
+    allKeys["prob."+p.id+".audio"] = [p.audio.en, p.audio.sn, p.audio.nd];
+  });
+  CROPS.forEach(c=>{
+    allKeys["crop."+c.id+".name"] = [c.names.en, c.names.sn, c.names.nd];
+    ["p","c","h"].forEach(x=>{allKeys["crop."+c.id+"."+x] = [c.tips.en[x], c.tips.sn[x], c.tips.nd[x]]});
+  });
+  for(const k in allKeys){
+    const v = allKeys[k];
+    out += sheets
+      ? `${k},${csvCell(v[0])},${csvCell('=GOOGLETRANSLATE(B'+i+',"en","sn")')},${csvCell('=GOOGLETRANSLATE(B'+i+',"en","nr")')}\n`
+      : `${k},${csvCell(v[0])},${csvCell(v[1])},${csvCell(v[2])}\n`;
+    i++;
+  }
+  saveFile(sheets?'farm-doctor-for-google-sheets.csv':'farm-doctor-languages.csv', out);
+}
+function parseCSV(t){
+  const rows=[]; let r=[],c='',q=false; t=t.replace(/^\ufeff/,'');
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}
+    else c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}return rows
+}
+function importCSV(file){
+  if(!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const rows = parseCSV(rd.result).slice(1); let n = 0;
+    rows.forEach(r=>{
+      if(r.length<4||!r[0])return;
+      const k = r[0], en = r[1], sn = r[2], nd = r[3]; if(!en) return;
+      if(k.startsWith("ui.")){const key = k.slice(3); if(UI.en[key]!==undefined){UI.en[key]=en; if(sn)UI.sn[key]=sn; if(nd)UI.nd[key]=nd; n++;}}
+      else if(k.startsWith("prob.")){
+        const [,pid,field] = k.split("."); const p = PROBLEMS.find(x=>x.id===pid); if(!p) return;
+        if(field==="name"){p.names.en=en; if(sn)p.names.sn=sn; if(nd)p.names.nd=nd; n++}
+        else if(field==="symptoms"){p.symptoms=en; n++}
+        else if(field==="chemical"){p.chemical=en; n++}
+        else if(field==="remedy"){const split=v=>v.split(" | ").map(t=>({text:t})); p.remedy.en=split(en); if(sn)p.remedy.sn=split(sn); if(nd)p.remedy.nd=split(nd); n++}
+        else if(field==="audio"){p.audio.en=en; if(sn)p.audio.sn=sn; if(nd)p.audio.nd=nd; n++}
+      } else if(k.startsWith("crop.")){
+        const [,cid,field] = k.split("."); const c = CROPS.find(x=>x.id===cid); if(!c) return;
+        if(field==="name"){c.names.en=en; if(sn)c.names.sn=sn; if(nd)c.names.nd=nd; n++}
+        else if(["p","c","h"].includes(field)){c.tips.en[field]=en; if(sn)c.tips.sn[field]=sn; if(nd)c.tips.nd[field]=nd; n++}
+      }
+    });
+    saveK(STORAGE.pack, {ui:{en:UI.en,sn:UI.sn,nd:UI.nd}});
+    alert(n+' lines updated'); render();
+  };
+  rd.readAsText(file);
+}
+
+/* ---------- UPDATE ---------- */
+function checkForUpdates(){
+  if(!UPDATE_URL) return Promise.resolve({offline:true});
+  if(!navigator.onLine) return Promise.resolve({offline:true});
+  return fetch(UPDATE_URL, {cache:"no-store"})
+    .then(r=>r.ok?r.json():Promise.reject())
+    .then(j=>{
+      saveK(STORAGE.update, Date.now());
+      if(j.version && j.version !== DATA_VERSION && (j.ui||j.problems||j.crops)){
+        if(j.ui) for(const l of ["en","sn","nd"]) if(j.ui[l]) Object.assign(UI[l], j.ui[l]);
+        if(Array.isArray(j.problems)) mergeInto(PROBLEMS, j.problems);
+        if(Array.isArray(j.crops)) mergeInto(CROPS, j.crops);
+        saveK(STORAGE.pack, {version:j.version, ui:j.ui||null, dataVersion:j.dataVersion||j.version});
+        return {updated:true, version:j.version};
+      }
+      return {updated:false, version:DATA_VERSION};
+    })
+    .catch(()=>({error:true}));
+}
+function mergeInto(target, incoming){
+  incoming.forEach(item=>{
+    const i = target.findIndex(t=>t.id===item.id);
+    if(i>=0) target[i] = Object.assign({}, target[i], item);
+    else target.push(item);
+  });
+}
+
+/* ---------- RENDER ---------- */
+function render(){
+  document.documentElement.lang = lang==="nd"?"nd":lang;
+  document.getElementById("app-title").textContent = T("title");
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active", b.getAttribute("data-lang")===lang));
+  document.querySelectorAll(".tab-btn").forEach(b=>{
+    const t = b.getAttribute("data-tab");
+    b.classList.toggle("active", t===activeTab);
+    b.textContent = ({diagnose:"🔍 "+T("diagnose"), crops:"🌾 "+T("crops"), shops:"🏪 "+T("shops"), settings:"⚙️ "+T("settings")})[t];
+  });
+  document.getElementById("disclaimer").textContent = T("disclaimer");
+
+  const badge = document.getElementById("ver-badge");
+  badge.textContent = "v" + APP_VERSION;
+  const lastVer = load(STORAGE.pack, {}).version;
+  badge.classList.toggle("has-update", !!lastVer && lastVer !== DATA_VERSION);
+
+  const el = document.getElementById("content");
+  if(activeTab==="diagnose") el.innerHTML = renderDiagnose();
+  else if(activeTab==="crops") el.innerHTML = renderCrops();
+  else if(activeTab==="shops") el.innerHTML = renderShops();
+  else el.innerHTML = renderSettings();
+}
+
+function renderDiagnose(){
+  let h = `<input id="search-box" class="search" type="text" placeholder="${esc(T("search"))}" value="${esc(searchQ)}" oninput="onSearch(this.value)">`;
+  const types = [["all",T("all")],["pest",T("pests")],["disease",T("diseases")],["nutrient_deficiency",T("nutrition")],["soil_problem",T("soil")]];
+  h += `<div class="chips">` + types.map(([k,label])=>
+    `<button class="chip ${filterType===k?"on":""}" onclick="setFilter('${k}')">${esc(label)}</button>`).join("") + `</div>`;
+
+  let list = PROBLEMS;
+  if(filterType!=="all") list = list.filter(p=>p.type===filterType);
+  if(searchQ){
+    const q = searchQ.toLowerCase();
+    list = list.filter(p=>{
+      const hay = [p.names.en,p.names.sn,p.names.nd,p.symptoms,p.keywords.join(" "),p.scientific].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if(!list.length){ h += `<p class="muted">${esc(T("noResults"))}</p>`; return h; }
+
+  list.forEach(p=>{
+    const badgeClass = (p.type==="pest"||p.type==="disease")?"badge-danger":(p.type==="nutrient_deficiency"?"badge-info":"badge-warn");
+    const badgeLabel = {pest:T("pests"),disease:T("diseases"),nutrient_deficiency:T("nutrition"),soil_problem:T("soil")}[p.type]||p.type;
+    const isSpeaking = speakingId === "p:"+p.id;
+    h += `<div class="card"><span class="badge ${badgeClass}">${badgeLabel}</span>`;
+    h += `<h2>${pname(p)}</h2><div class="muted" style="font-style:italic">${esc(p.scientific)}</div>`;
+    h += `<p style="margin:8px 0;font-size:13.5px">${esc(p.symptoms)}</p>`;
+    h += `<button class="btn-primary ${isSpeaking?'spk-active':''}" onclick="speakProblem('${p.id}')">${isSpeaking?esc(T("stop_speak")):esc(T("speak"))}</button>`;
+    h += `<div class="remedy-box"><strong>${esc(T("remedy"))}</strong>`;
+    p.remedy[lang].forEach((st,idx)=>{ h += `<div class="step">${idx+1}. ${esc(st.text)}</div>` });
+    h += `</div><div class="chem-box"><strong>${esc(T("chem"))}: ${esc(p.chemical)}</strong>`;
+    h += `<div style="margin-top:6px;font-size:12.5px">${esc(T("warn"))}</div></div>`;
+    h += recBlock("p", p.id, T("record"));
+    h += `</div>`;
+  });
+  return h;
+}
+function onSearch(v){ searchQ=v; render(); setTimeout(()=>{const s=document.getElementById('search-box'); if(s){s.focus();s.setSelectionRange(v.length,v.length);}},0); }
+function setFilter(k){ filterType=k; render(); }
+
+function renderCrops(){
+  let h = `<p class="muted">${esc(T("crop_label"))}</p>`;
+  CROPS.forEach(c=>{
+    const isSpeaking = speakingId === "c:"+c.id;
+    h += `<div class="card"><h2 style="margin:0 0 6px 0">${c.icon} ${esc(c.names[lang]||c.names.en)}</h2>`;
+    h += `<button class="btn-primary ${isSpeaking?'spk-active':''}" onclick="speakCrop('${c.id}')">${isSpeaking?esc(T("stop_speak")):esc(T("speak_crop"))}</button>`;
+    ["p","c","h"].forEach(x=>{
+      const icon = {p:"🌱",c:"🛡️",h:"🧺"}[x];
+      const label = x==="p"?T("planting"):x==="c"?T("care"):T("harvest");
+      h += `<div class="box"><b>${icon} ${esc(label)}</b><div style="margin-top:4px">${esc((c.tips[lang]||c.tips.en)[x])}</div></div>`;
+    });
+    h += recBlock("c", c.id, T("rec_crop"));
+    h += `</div>`;
+  });
+  return h;
+}
+
+function renderShops(){
+  let h = "";
+  SHOPS.forEach(s=>{
+    const isSpeaking = speakingId === "s:"+s.id;
+    h += `<div class="card"><h3>${esc(s.name)} (${esc(s.town)})</h3>`;
+    h += `<p style="margin:4px 0;font-size:13.5px">${esc(s.address)}</p>`;
+    h += `<p style="margin:4px 0;font-size:12.5px" class="muted">${esc(s.products.join(" · "))}</p>`;
+    h += `<button class="btn-primary ${isSpeaking?'spk-active':''}" onclick="speakShop('${s.id}')">${isSpeaking?esc(T("stop_speak")):esc(T("speak_shop"))}</button>`;
+    h += `<a class="call-link" href="tel:${esc(s.phone)}">📞 ${esc(T("call"))} (${esc(s.phone)})</a>`;
+    h += recBlock("s", s.id, T("rec_shop"));
+    h += `</div>`;
+  });
+  return h;
+}
+
+function renderSettings(){
+  const lastUpdate = load(STORAGE.update, null);
+  const dateStr = lastUpdate ? new Date(lastUpdate).toLocaleString() : "—";
+  const hasMic = !!(navigator.mediaDevices && window.MediaRecorder);
+  const hasTTS = 'speechSynthesis' in window;
+  const pack = load(STORAGE.pack, {});
+  const recCount = Object.keys(load(STORAGE.rec, {})).length;
+  return `
+    <div class="card">
+      <h2 style="margin-top:0">${esc(T("settings_title"))}</h2>
+      <div class="settings-grid">
+        <button class="btn-primary" onclick="exportCSV(false)">${esc(T("download_lang"))}</button>
+        <button class="btn-primary" onclick="exportCSV(true)">${esc(T("download_gt"))}</button>
+        <label class="btn-alt" for="imp-file" style="display:block;text-align:center;padding:14px;cursor:pointer">${esc(T("import_lang"))}</label>
+        <input id="imp-file" type="file" accept=".csv,text/csv" onchange="importCSV(this.files[0])">
+        <button class="btn-alt" onclick="resetAll()">${esc(T("reset"))}</button>
+        <button class="btn-primary" onclick="doUpdateCheck()">${esc(T("check_update"))}</button>
+      </div>
+      <div class="status info" id="update-status" style="margin-top:12px">
+        ${esc(T("version"))}: ${APP_VERSION} · ${esc(T("data_version"))}: ${DATA_VERSION}
+        ${pack.version?` · pack ${esc(pack.version)}`:""}<br>
+        ${esc(T("last_check"))}: ${esc(dateStr)}<br>
+        🎙 Voice notes saved: ${recCount}
+      </div>
+      <div class="status ${hasMic?"ok":"err"}">${hasMic?"✅ "+esc(T("mic_ok")):"⚠️ "+esc(T("no_mic"))}</div>
+      <div class="status ${hasTTS?"ok":"err"}">${hasTTS?"✅ 🔊 Voice read-aloud available":"⚠️ "+esc(T("tts_warn"))}</div>
+      <p style="font-size:12.5px;margin-top:14px" class="muted">${esc(T("how"))}</p>
+    </div>`;
+}
+function resetAll(){
+  if(!confirm("Reset all custom data and recordings?")) return;
+  [STORAGE.pack, STORAGE.ver, STORAGE.rec, STORAGE.update].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  location.reload();
+}
+function doUpdateCheck(){
+  const el = document.getElementById("update-status");
+  if(el){el.className="status info"; el.innerHTML="⏳ Checking..."}
+  checkForUpdates().then(r=>{
+    if(!el) return;
+    if(r.offline){el.className="status err"; el.textContent=T("update_off"); return}
+    if(r.error){el.className="status err"; el.textContent="⚠️ Update check failed"; return}
+    if(r.updated){el.className="status ok"; el.textContent=T("update_avail")+" ("+r.version+")"; render()}
+    else{el.className="status ok"; el.textContent=T("update_ok")}
+  });
+}
+
+/* ---------- WIRE ---------- */
+document.querySelectorAll(".lang-btn").forEach(b=>{
+  b.onclick = () => { setLang(b.getAttribute("data-lang")); stopSpeak(); render(); };
+});
+document.querySelectorAll(".tab-btn").forEach(b=>{
+  b.onclick = () => { activeTab = b.getAttribute("data-tab"); stopSpeak(); render(); };
+});
+
+/* ---------- BOOT ---------- */
+lang = getLang();
+render();
+</script>
+</body>
+</html>
